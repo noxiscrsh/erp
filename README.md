@@ -61,3 +61,4 @@ python -m sdm backup                 резервная копия
 - `data/browser_profile/` — сессия браузера.
 - `data/oquvchilar.xlsx`, `data/progress.sqlite` — старые файлы, программой больше не используются; удалить или архивировать — на ваше усмотрение.
 - `research/erp/` — исследование форм ERP.
+- `DEVLOG.md` — ход разработки: что и почему менялось.
