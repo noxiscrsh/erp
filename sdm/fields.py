@@ -107,7 +107,8 @@ def options() -> dict[str, list[str]]:
 
 @lru_cache(maxsize=1)
 def edu_rules() -> dict[str, dict[str, list[str]]]:
-    """talim_turi -> {'tashkilot_turi': [...], 'darajasi': [...]} for cross-field validation."""
+    """talim_turi -> {'tashkilot_turi', 'darajasi', 'talim_shakli', 'diplom_turi': [...]}; empty list = ERP hides the field."""
     edu = _load("dependent_fields.json")["education"]["by_talim_turi"]
     return {e["talim_turi"]: {"tashkilot_turi": [o["tashkilot_turi"] for o in e["tashkilot_turi_options"]],
-                              "darajasi": e["darajasi_options"]} for e in edu}
+                              "darajasi": e["darajasi_options"], "talim_shakli": e["talim_shakli_options"],
+                              "diplom_turi": e["diplom_turi_options"]} for e in edu}

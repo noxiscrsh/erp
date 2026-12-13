@@ -56,3 +56,13 @@ def test_error_in_one_student_does_not_stop_queue(tmp_path, monkeypatch):
     con, ok = _run(tmp_path, True, "skip", [])
     st = runner.statuses(con)
     assert ok and st["1"]["open"][0] == "error" and st["2"]["uy"][0] == "dry-ok"
+
+
+def test_plan_skips_edu_fields_erp_does_not_show():
+    """'11 yillik ta'lim' has only Ta'lim turi in ERP: template's Ta'lim shakli / Diplom turi must not be sent."""
+    rec = {"erp_id": "1", "ota_talim_turi": "11 yillik ta'lim", "ota_talim_shakli": "Kunduzgi",
+           "ota_diplom_turi": "Oddiy diplom", "ota_tashkilot_nomi": "X"}
+    _base, edu = runner.plans(rec)["ota"]
+    assert [(label, v) for label, _k, v in edu if v] == [("Ta'lim turi", "11 yillik ta'lim")]
+    rec["ota_talim_turi"] = "Oliy ta'lim"
+    assert {label for label, _k, v in runner.plans(rec)["ota"][1] if v} >= {"Ta'lim shakli", "Diplom turi"}

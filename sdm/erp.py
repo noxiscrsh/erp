@@ -3,11 +3,13 @@ import json
 import re
 from pathlib import Path
 
-from playwright.sync_api import BrowserContext, Locator, Page, TimeoutError as PWTimeout
+from playwright.sync_api import BrowserContext, Error as PWError, Locator, Page, TimeoutError as PWTimeout
 
 BASE = "https://erp.maktab.uz"
 PROFILE = Path(__file__).resolve().parent.parent / "data" / "browser_profile"
 TIMEOUT = 15_000
+FIELD_WAIT_MS = 5_000  # dependent fields (Tashkilot turi after Ta'lim turi) are re-rendered by ERP with a delay
+RETRY_PAUSE_MS = 1_500
 
 # Tags every label's control inside root with data-sdm="<label without *>" (same pairing as research extractor).
 _TAG_JS = """(root) => {
@@ -51,11 +53,13 @@ def _exact(text: str) -> re.Pattern:
 
 
 def ctrl(root: Locator, label: str) -> Locator:
-    root.evaluate(_TAG_JS)
     loc = root.locator(f'[data-sdm="{label}"]')
-    if loc.count() == 0:
-        raise FillError(f"maydon topilmadi: {label}")
-    return loc.first
+    for _ in range(FIELD_WAIT_MS // 250):
+        root.evaluate(_TAG_JS)
+        if loc.count():
+            return loc.first
+        root.page.wait_for_timeout(250)
+    raise FillError(f"maydon topilmadi: {label}")
 
 
 def _dismiss(page: Page) -> None:
@@ -281,8 +285,13 @@ def save_modal(m: Locator) -> None:
     try:
         m.wait_for(state="hidden", timeout=20_000)
     except PWTimeout:
-        msg = m.page.locator(".toast, .alert-danger, .invalid-feedback:visible").all_inner_texts()
-        raise FillError(f"saqlanmadi: {' | '.join(t.strip() for t in msg if t.strip())[:300] or 'sabab noma`lum'}")
+        msg = m.page.locator(".toast:visible, .alert-danger:visible, .invalid-feedback:visible, "
+                             ".text-danger:visible, .error:visible").all_inner_texts()
+        try:  # an open modal would break every next form of this student
+            close_modal_without_saving(m)
+        except PWError:
+            pass
+        raise FillError(f"saqlanmadi: {' | '.join(dict.fromkeys(t.strip() for t in msg if t.strip()))[:300] or 'sabab noma`lum'}")
 
 
 # ---------- forms ----------
@@ -318,13 +327,25 @@ def fill_fields(root: Locator, plan: list[tuple[str, str, str]]) -> list[str]:
     """plan: (label, kind, value). Returns labels that changed. Empty values are skipped."""
     changed = []
     for label, kind, value in plan:
-        try:
-            if value and SETTERS[kind](root, label, value):
-                changed.append(label)
-        except PWTimeout as e:
-            why = next((ln.strip() for ln in str(e).splitlines() if "intercepts" in ln or "not visible" in ln), "")
-            raise FillError(f"{label}: timeout ({str(e).splitlines()[0][:120]}) {why[:160]}".rstrip()) from e
+        if value and _set_with_retry(root, label, kind, value):
+            changed.append(label)
     return changed
+
+
+def _set_with_retry(root: Locator, label: str, kind: str, value: str) -> bool:
+    """ERP re-renders dependent fields after a parent select changes (detached element / timeout): retry once.
+    Setters re-read the field first, so a retry never sets twice."""
+    try:
+        return SETTERS[kind](root, label, value)
+    except (PWError, FillError):  # FillError too: option list sometimes not loaded yet
+        _dismiss(root.page)
+        root.page.wait_for_timeout(RETRY_PAUSE_MS)
+    try:
+        return SETTERS[kind](root, label, value)
+    except PWError as e:
+        why = next((ln.strip() for ln in str(e).splitlines() if "intercepts" in ln or "not visible" in ln), "")
+        kind_ = "timeout" if isinstance(e, PWTimeout) else "sahifa yangilandi"
+        raise FillError(f"{label}: {kind_} ({str(e).splitlines()[0][:120]}) {why[:160]}".rstrip()) from e
 
 
 def open_address(page: Page) -> Locator:

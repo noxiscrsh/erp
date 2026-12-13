@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import erp
-from .fields import ADDRESS, EDU_SUFFIXES, EXTRA, PARENT
+from .fields import ADDRESS, EDU_SUFFIXES, EXTRA, PARENT, edu_rules
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, LOGS = ROOT / "data", ROOT / "logs"
@@ -63,12 +63,21 @@ def done(con, erp_id: str, step: str) -> bool:
     return bool(r) and r[0] in DONE
 
 
+def _edu_shown(rule: dict | None, suffix: str) -> bool:
+    """ERP hides a field whose option list is empty for this Ta'lim turi; no Tashkilot turi → no nomi/mutaxassisligi."""
+    if rule is None or suffix == "talim_turi":
+        return True
+    return bool(rule.get("tashkilot_turi" if suffix in ("tashkilot_nomi", "mutaxassisligi") else suffix, True))
+
+
 def plans(rec: dict) -> dict:
     """step -> field plan; steps with no values at all are absent."""
     out = {}
     for rel in ("ota", "ona"):
         base = [(label, kind, rec.get(f"{rel}_{s}", "")) for s, label, kind in PARENT if s not in EDU_SUFFIXES]
-        edu = [(label, kind, rec.get(f"{rel}_{s}", "")) for s, label, kind in PARENT if s in EDU_SUFFIXES]
+        rule = edu_rules().get(rec.get(f"{rel}_talim_turi", ""))
+        edu = [(label, kind, rec.get(f"{rel}_{s}", "") if _edu_shown(rule, s) else "")
+               for s, label, kind in PARENT if s in EDU_SUFFIXES]
         if any(v for *_, v in base + edu):
             out[rel] = (base, edu)
     addr = [(label, kind, rec.get(f"uy_{s}", "")) for s, label, kind in ADDRESS]
