@@ -356,13 +356,16 @@ class MainWindow(QMainWindow):
         self.run_sel = QPushButton("Заполнить выбранных")
         self.run_sel.setObjectName("primary")
         self.run_sel.clicked.connect(lambda: self.start(self.selected_ids()))
+        self.run_all = QPushButton("Заполнить все ожидающие")
+        self.run_all.setToolTip("Все со статусом «ожидает» и «проверено» (после пробного прогона), по очереди")
+        self.run_all.clicked.connect(lambda: self.start([i for i in self.recs if self.overall(i) in ("ожидает", "проверено")]))
         self.run_err = QPushButton("Повторить с ошибками")
         self.run_err.clicked.connect(lambda: self.start([i for i in self.recs if self.overall(i) == "ошибка"]))
         self.stop_btn = QPushButton("Остановить")
         self.stop_btn.setObjectName("danger")
         self.stop_btn.setEnabled(False)
         self.stop_btn.clicked.connect(self.request_stop)
-        for w in (self.dry_box, self.connect_btn, self.run_sel, self.run_err, self.stop_btn):
+        for w in (self.dry_box, self.connect_btn, self.run_sel, self.run_all, self.run_err, self.stop_btn):
             run.addWidget(w)
         lay.addLayout(run)
         prog = QHBoxLayout()
@@ -552,7 +555,7 @@ class MainWindow(QMainWindow):
         if self.running:
             return
         if not ids:
-            QMessageBox.information(self, "Запуск", "Выберите учеников в таблице.")
+            QMessageBox.information(self, "Запуск", "Некого запускать: выберите учеников в таблице.")
             return
         self.refresh()
         bad = [i for i in ids if i in self.errors]
@@ -579,7 +582,7 @@ class MainWindow(QMainWindow):
 
     def _set_running(self, on: bool) -> None:
         self.running = on
-        for w in (self.run_sel, self.run_err, self.dry_box, self.connect_btn):
+        for w in (self.run_sel, self.run_all, self.run_err, self.dry_box, self.connect_btn):
             w.setEnabled(not on)
         self.stop_btn.setEnabled(on)
 
