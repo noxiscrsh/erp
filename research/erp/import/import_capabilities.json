@@ -1,0 +1,21 @@
+{
+  "section": "import_capabilities",
+  "researched_at": "2026-12-13",
+  "import_reachable_via_ui": false,
+  "file_formats": [".xls", ".xlsx"],
+  "template_download": false,
+  "preview_or_dry_run": false,
+  "processing": "asynchronous server queue; results in hidden page /StudentManagement/ImportDocument (columns incl. 'Jadval nomi', 'Natija')",
+  "imports_logged_for_this_school": 0,
+  "categories": {
+    "student_basic_info":   {"supported": "unknown", "evidence": "endpoint name /Person/ImportFromExcel suggests Person entity — inference only"},
+    "ota":                  {"supported": "unknown", "evidence": "none"},
+    "ona":                  {"supported": "unknown", "evidence": "none"},
+    "parent_education":     {"supported": "unknown", "evidence": "none"},
+    "institution_names":    {"supported": "unknown", "evidence": "none"},
+    "place_of_residence":   {"supported": "unknown", "evidence": "none"},
+    "yashash_manzili":      {"supported": "unknown", "evidence": "none"},
+    "qoshimcha_malumotlar": {"supported": "unknown", "evidence": "none"}
+  },
+  "conclusion": "Import cannot be used without (a) an ERP-side change enabling the modal or (b) an official template + permission from ERP administrators. Not a viable primary path today."
+}

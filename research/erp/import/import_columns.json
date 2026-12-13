@@ -1,0 +1,16 @@
+{
+  "section": "import_columns",
+  "researched_at": "2026-12-13",
+  "status": "UNKNOWN",
+  "columns": [],
+  "reason": "No template available in UI; column schema is defined server-side (POST /Person/ImportFromExcel, field 'excelfile'). Frontend code contains no column list.",
+  "evidence": [
+    "b-form-file accept='.xls, .xlsx' — only format constraint present on client",
+    "/assets/index-B71HuFxk.js: FormData.append('excelfile', file) — no client-side parsing/validation",
+    "GET /Person/PrintTemplate exists in service code but is not called from any UI component; not invoked (internal API)"
+  ],
+  "how_to_resolve": [
+    "Ask ERP support/administrator for the official import template and the list of supported tables",
+    "Or explicit user approval to call GET /Person/PrintTemplate once (read-only) to obtain the template"
+  ]
+}

@@ -1,0 +1,571 @@
+{
+  "section": "student_additional_info",
+  "researched_at": "2026-12-13",
+  "navigation": [
+    "student edit page -> button 'O'quvchi kartochkasiga o'tish'",
+    "/StudentReports/StudentCard?docseries=..&docnumber=..&dateofbirth=.. (URL carries PII — never log it)",
+    "button 'Qoʻshimcha maʻlumotlar' (btn-outline-primary) swaps content in place, no modal",
+    "view mode: all v-select have .vs--disabled; button 'O‘zgartirish' -> edit mode; 'Saqlash' appears"
+  ],
+  "card_lookup_form": {
+    "Hujjat turi": [
+      {
+        "label": "Tugʼilganlik toʼgʼrisida guvohnoma",
+        "value": "1"
+      },
+      {
+        "label": "Pasport (Xorijga chiqish)",
+        "value": "2"
+      },
+      {
+        "label": "Fuqaroligi boʼlmagan shaxsga berilgan hujjat",
+        "value": "3"
+      },
+      {
+        "label": "Chet el fuqarosining hujjati",
+        "value": "4"
+      },
+      {
+        "label": "ID-karta",
+        "value": "5"
+      }
+    ],
+    "other_inputs": [
+      "Seriya (native select, ~50 series codes)",
+      "Raqami",
+      "JSHSHIR",
+      "Tug‘ilgan sanasi"
+    ]
+  },
+  "required_markers": "no field marked with '*'; server-side required-ness unknown (would need Saqlash — not tested)",
+  "fields": [
+    {
+      "section": "Oila va yashash sharoiti",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Kim bilan yashaydi",
+      "required": false,
+      "option_count": 7,
+      "options": [
+        {
+          "label": "Ota va ona bilan"
+        },
+        {
+          "label": "Faqat ona bilan"
+        },
+        {
+          "label": "Faqat ota bilan"
+        },
+        {
+          "label": "Buvi yoki bobosi bilan"
+        },
+        {
+          "label": "Boshqa qarindosh bilan"
+        },
+        {
+          "label": "Vasiy bilan"
+        },
+        {
+          "label": "Davlat muassasasida"
+        }
+      ]
+    },
+    {
+      "section": "Oila va yashash sharoiti",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Ota-onadan kim 3 oydan ortiq xorijda ishlaydi",
+      "required": false,
+      "option_count": 4,
+      "options": [
+        {
+          "label": "Hech kim"
+        },
+        {
+          "label": "Otasi"
+        },
+        {
+          "label": "Onasi"
+        },
+        {
+          "label": "Ikkalasi"
+        }
+      ]
+    },
+    {
+      "section": "Oila va yashash sharoiti",
+      "label": "Oiladagi bolalar soni",
+      "kind": "input",
+      "tag": "input",
+      "type": "text",
+      "required": false,
+      "id": "uid-* (generated, unstable)",
+      "value_shape": "integer (free text, no maxlength)"
+    },
+    {
+      "section": "Til va qatnov",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Uyda gaplashiladigan til",
+      "required": false,
+      "option_count": 18,
+      "options": [
+        {
+          "label": "O‘zbek tili"
+        },
+        {
+          "label": "Rus tili"
+        },
+        {
+          "label": "Tojik tili"
+        },
+        {
+          "label": "Qozoq tili"
+        },
+        {
+          "label": "Qirg'iz tili"
+        },
+        {
+          "label": "Turkman tili"
+        },
+        {
+          "label": "Qoraqalpoq tili"
+        },
+        {
+          "label": "Ingiliz tili"
+        },
+        {
+          "label": "Fransuz tili"
+        },
+        {
+          "label": "Хitoy tili"
+        },
+        {
+          "label": "Hind tili"
+        },
+        {
+          "label": "Ivrit tili"
+        },
+        {
+          "label": "Boshqa til"
+        },
+        {
+          "label": "Аrab tili"
+        },
+        {
+          "label": "Nemis tili"
+        },
+        {
+          "label": "Ispan tili"
+        },
+        {
+          "label": "Koreys tili"
+        },
+        {
+          "label": "Yapon tili"
+        }
+      ]
+    },
+    {
+      "section": "Til va qatnov",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Maktabgacha yo'l vaqti",
+      "required": false,
+      "option_count": 5,
+      "options": [
+        {
+          "label": "10 daqiqagacha"
+        },
+        {
+          "label": "11–20 daqiqa"
+        },
+        {
+          "label": "21–30 daqiqa"
+        },
+        {
+          "label": "31–60 daqiqa"
+        },
+        {
+          "label": "60 daqiqadan ortiq"
+        }
+      ]
+    },
+    {
+      "section": "Til va qatnov",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Maktabga qatnov turi",
+      "required": false,
+      "option_count": 5,
+      "options": [
+        {
+          "label": "Piyoda"
+        },
+        {
+          "label": "Jamoat transporti"
+        },
+        {
+          "label": "Maktab avtobusi"
+        },
+        {
+          "label": "Shaxsiy avtomobil"
+        },
+        {
+          "label": "Boshqa"
+        }
+      ]
+    },
+    {
+      "section": "Maktabgacha ta'lim va uyda o'qish sharoiti",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Maktabgacha ta'limga jalb qilinganmi?",
+      "required": false,
+      "option_count": 5,
+      "options": [
+        {
+          "label": "Bormagan"
+        },
+        {
+          "label": "1 yil"
+        },
+        {
+          "label": "2 yil"
+        },
+        {
+          "label": "3 yil va undan ko‘p"
+        },
+        {
+          "label": "Faqat tayyorlov guruhi"
+        }
+      ]
+    },
+    {
+      "section": "Maktabgacha ta'lim va uyda o'qish sharoiti",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Uyda internet bormi?",
+      "required": false,
+      "option_count": 2,
+      "options": [
+        {
+          "label": "Ha"
+        },
+        {
+          "label": "Yo'q"
+        }
+      ]
+    },
+    {
+      "section": "Maktabgacha ta'lim va uyda o'qish sharoiti",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Uyda elektron ta'lim uchun qurilma",
+      "required": false,
+      "option_count": 4,
+      "options": [
+        {
+          "label": "Yo‘q"
+        },
+        {
+          "label": "Oilaning umumiy smartfoni"
+        },
+        {
+          "label": "Shaxsiy smartfon"
+        },
+        {
+          "label": "Kompyuter yoki planshet"
+        }
+      ]
+    },
+    {
+      "section": "Maktab hayoti",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Maktabda ovqatlanish holati",
+      "required": false,
+      "option_count": 4,
+      "options": [
+        {
+          "label": "Bepul"
+        },
+        {
+          "label": "Pullik"
+        },
+        {
+          "label": "Ovqatlanmaydi"
+        },
+        {
+          "label": "Uydan olib keladi"
+        }
+      ]
+    },
+    {
+      "section": "Maktab hayoti",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "To'garak va sport seksiyalariga qatnashish",
+      "required": false,
+      "option_count": 4,
+      "options": [
+        {
+          "label": "Qatnashmaydi"
+        },
+        {
+          "label": "Maktabda"
+        },
+        {
+          "label": "Maktabdan tashqarida"
+        },
+        {
+          "label": "Ikkalasida ham"
+        }
+      ]
+    },
+    {
+      "section": "Maktab hayoti",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Xususiy repetitor yoki o'quv markaziga qatnashish",
+      "required": false,
+      "option_count": 3,
+      "options": [
+        {
+          "label": "Yo‘q"
+        },
+        {
+          "label": "Bitta fan"
+        },
+        {
+          "label": "Ikki va undan ortiq fan"
+        }
+      ]
+    },
+    {
+      "section": "Kundalik faoliyatdagi qiyinchiliklar",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Ko'rishda",
+      "required": false,
+      "option_count": 3,
+      "options": [
+        {
+          "label": "Qiynalmaydi"
+        },
+        {
+          "label": "Biroz qiynaladi"
+        },
+        {
+          "label": "Ko‘rishda nuqsoni bor"
+        }
+      ]
+    },
+    {
+      "section": "Kundalik faoliyatdagi qiyinchiliklar",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Eshitishda",
+      "required": false,
+      "option_count": 3,
+      "options": [
+        {
+          "label": "Qiynalmaydi"
+        },
+        {
+          "label": "Biroz qiynaladi"
+        },
+        {
+          "label": "Eshitishda nuqsoni bor"
+        }
+      ]
+    },
+    {
+      "section": "Kundalik faoliyatdagi qiyinchiliklar",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Yurishda",
+      "required": false,
+      "option_count": 3,
+      "options": [
+        {
+          "label": "Qiynalmaydi"
+        },
+        {
+          "label": "Biroz qiynaladi"
+        },
+        {
+          "label": "Yurishda nuqsoni bor"
+        }
+      ]
+    },
+    {
+      "section": "Kundalik faoliyatdagi qiyinchiliklar",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "O'rganishda",
+      "required": false,
+      "option_count": 3,
+      "options": [
+        {
+          "label": "Qiynalmaydi"
+        },
+        {
+          "label": "Biroz qiynaladi"
+        },
+        {
+          "label": "O‘rganishda nuqsoni bor"
+        }
+      ]
+    },
+    {
+      "section": "Kundalik faoliyatdagi qiyinchiliklar",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Muloqotda",
+      "required": false,
+      "option_count": 3,
+      "options": [
+        {
+          "label": "Qiynalmaydi"
+        },
+        {
+          "label": "Biroz qiynaladi"
+        },
+        {
+          "label": "Muloqotda nuqsoni bor"
+        }
+      ]
+    },
+    {
+      "section": "Tibbiy va psixologik kuzatuv",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Ko'zoynak holati",
+      "required": false,
+      "option_count": 3,
+      "options": [
+        {
+          "label": "Ha"
+        },
+        {
+          "label": "Yo‘q"
+        },
+        {
+          "label": "Ko‘zoynak kerak, lekin yo‘q"
+        }
+      ]
+    },
+    {
+      "section": "Tibbiy va psixologik kuzatuv",
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "label": "Psixolog kuzatuvidami",
+      "required": false,
+      "option_count": 2,
+      "options": [
+        {
+          "label": "Ha"
+        },
+        {
+          "label": "Yo'q"
+        }
+      ]
+    }
+  ],
+  "buttons": {
+    "edit": "O‘zgartirish",
+    "save": "Saqlash (NOT pressed)",
+    "cancel": "none in UI — page reload discards (verified)"
+  }
+}

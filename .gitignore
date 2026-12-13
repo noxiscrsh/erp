@@ -1,0 +1,10 @@
+# personal student data, ERP browser session, logs — never commit
+data/
+logs/
+*.sqlite
+*.xlsx
+*.lnk
+__pycache__/
+.pytest_cache/
+vault/
+graphify-out/

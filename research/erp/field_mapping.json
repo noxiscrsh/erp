@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "researched_at": "2026-12-13",
+  "scope_legend": {
+    "template": "usually same for many students -> template/default value",
+    "individual": "differs per student/parent -> per-student record, never auto-invented",
+    "readonly": "comes from E-GOV, not filled by automation"
+  },
+  "parent_form": {
+    "applies_to": [
+      "Ota",
+      "Ona"
+    ],
+    "erp_location": "student edit -> tab 'Qarindoshlari' -> row(relation) pencil -> #RelativeFormModal",
+    "identical_structure_for_ota_and_ona": true,
+    "fields": [
+      {
+        "app_key": "parent.nationality",
+        "erp_label": "Millatlar",
+        "control": "vue-select",
+        "required": true,
+        "scope": "template",
+        "default_hint": "Oʼzbek"
+      },
+      {
+        "app_key": "parent.citizenship",
+        "erp_label": "Fuqaroligi",
+        "control": "vue-select",
+        "required": true,
+        "scope": "template",
+        "default_hint": "O‘ZBEKISTON"
+      },
+      {
+        "app_key": "parent.phone",
+        "erp_label": "Telefon raqami",
+        "control": "masked-input",
+        "required": false,
+        "scope": "individual",
+        "sensitive": true
+      },
+      {
+        "app_key": "parent.record_status",
+        "erp_label": "Holati",
+        "control": "vue-select",
+        "required": true,
+        "scope": "template"
+      },
+      {
+        "app_key": "parent.deceased",
+        "erp_label": "Vafot etgan",
+        "control": "checkbox",
+        "required": false,
+        "scope": "individual"
+      },
+      {
+        "app_key": "parent.address.country",
+        "erp_label": "Davlat",
+        "control": "vue-select",
+        "required": true,
+        "scope": "template"
+      },
+      {
+        "app_key": "parent.address.region",
+        "erp_label": "Viloyat",
+        "control": "vue-select",
+        "required": true,
+        "scope": "template",
+        "depends_on": "parent.address.country"
+      },
+      {
+        "app_key": "parent.address.district",
+        "erp_label": "Tuman",
+        "control": "vue-select",
+        "required": true,
+        "scope": "template",
+        "depends_on": "parent.address.region"
+      },
+      {
+        "app_key": "parent.address.mahalla",
+        "erp_label": "Mahalla fuqarolar yig‘ini",
+        "control": "vue-select",
+        "required": false,
+        "scope": "individual",
+        "depends_on": "parent.address.district"
+      },
+      {
+        "app_key": "parent.address.street",
+        "erp_label": "Manzil",
+        "control": "text",
+        "required": true,
+        "scope": "individual",
+        "sensitive": true
+      },
+      {
+        "app_key": "parent.edu.kind",
+        "erp_label": "Ta'lim turi",
+        "control": "vue-select",
+        "required": false,
+        "scope": "individual"
+      },
+      {
+        "app_key": "parent.edu.org_type",
+        "erp_label": "Tashkilot turi",
+        "control": "vue-select",
+        "required": false,
+        "scope": "individual",
+        "depends_on": "parent.edu.kind"
+      },
+      {
+        "app_key": "parent.edu.institution",
+        "erp_label": "Tashkilot nomi",
+        "control": "vselect2-remote",
+        "required": false,
+        "scope": "individual",
+        "dictionary": "institutions (ERP registry names must match exactly)",
+        "depends_on": "parent.edu.org_type"
+      },
+      {
+        "app_key": "parent.edu.level",
+        "erp_label": "Darajasi",
+        "control": "vue-select",
+        "required": false,
+        "scope": "individual",
+        "depends_on": "parent.edu.kind"
+      },
+      {
+        "app_key": "parent.edu.specialty",
+        "erp_label": "Mutaxassisligi",
+        "control": "vue-select",
+        "required": false,
+        "scope": "individual",
+        "depends_on": "parent.edu.institution"
+      },
+      {
+        "app_key": "parent.edu.study_form",
+        "erp_label": "Ta'lim shakli",
+        "control": "vue-select",
+        "required": false,
+        "scope": "individual"
+      },
+      {
+        "app_key": "parent.edu.diploma_type",
+        "erp_label": "Diplom turi",
+        "control": "vue-select",
+        "required": false,
+        "scope": "individual"
+      },
+      {
+        "app_key": "parent.identity",
+        "erp_label": "F.I.Sh / JSHSHIR / Tug‘ilgan sanasi",
+        "control": "readonly",
+        "scope": "readonly"
+      }
+    ],
+    "education_is_list": true
+  },
+  "student_additional_info": {
+    "erp_location": "student edit -> 'O'quvchi kartochkasiga o'tish' -> 'Qoʻshimcha maʻlumotlar' -> 'O‘zgartirish'",
+    "fields": [
+      {
+        "app_key": "family.lives_with",
+        "erp_label": "Kim bilan yashaydi",
+        "control": "vue-select",
+        "scope": "individual"
+      },
+      {
+        "app_key": "family.parent_abroad",
+        "erp_label": "Ota-onadan kim 3 oydan ortiq xorijda ishlaydi",
+        "control": "vue-select",
+        "scope": "individual"
+      },
+      {
+        "app_key": "family.children_count",
+        "erp_label": "Oiladagi bolalar soni",
+        "control": "text(int)",
+        "scope": "individual"
+      },
+      {
+        "app_key": "lang.home_language",
+        "erp_label": "Uyda gaplashiladigan til",
+        "control": "vue-select",
+        "scope": "template"
+      },
+      {
+        "app_key": "commute.time",
+        "erp_label": "Maktabgacha yo'l vaqti",
+        "control": "vue-select",
+        "scope": "template"
+      },
+      {
+        "app_key": "commute.mode",
+        "erp_label": "Maktabga qatnov turi",
+        "control": "vue-select",
+        "scope": "template"
+      },
+      {
+        "app_key": "preschool.attended",
+        "erp_label": "Maktabgacha ta'limga jalb qilinganmi?",
+        "control": "vue-select",
+        "scope": "individual"
+      },
+      {
+        "app_key": "home.internet",
+        "erp_label": "Uyda internet bormi?",
+        "control": "vue-select",
+        "scope": "template"
+      },
+      {
+        "app_key": "home.device",
+        "erp_label": "Uyda elektron ta'lim uchun qurilma",
+        "control": "vue-select",
+        "scope": "template"
+      },
+      {
+        "app_key": "school.meals",
+        "erp_label": "Maktabda ovqatlanish holati",
+        "control": "vue-select",
+        "scope": "template"
+      },
+      {
+        "app_key": "school.clubs",
+        "erp_label": "To'garak va sport seksiyalariga qatnashish",
+        "control": "vue-select",
+        "scope": "template"
+      },
+      {
+        "app_key": "school.tutor",
+        "erp_label": "Xususiy repetitor yoki o'quv markaziga qatnashish",
+        "control": "vue-select",
+        "scope": "template"
+      },
+      {
+        "app_key": "difficulty.seeing",
+        "erp_label": "Ko'rishda",
+        "control": "vue-select",
+        "scope": "template",
+        "default_hint": "Qiynalmaydi"
+      },
+      {
+        "app_key": "difficulty.hearing",
+        "erp_label": "Eshitishda",
+        "control": "vue-select",
+        "scope": "template",
+        "default_hint": "Qiynalmaydi"
+      },
+      {
+        "app_key": "difficulty.walking",
+        "erp_label": "Yurishda",
+        "control": "vue-select",
+        "scope": "template",
+        "default_hint": "Qiynalmaydi"
+      },
+      {
+        "app_key": "difficulty.learning",
+        "erp_label": "O'rganishda",
+        "control": "vue-select",
+        "scope": "template",
+        "default_hint": "Qiynalmaydi"
+      },
+      {
+        "app_key": "difficulty.communication",
+        "erp_label": "Muloqotda",
+        "control": "vue-select",
+        "scope": "template",
+        "default_hint": "Qiynalmaydi"
+      },
+      {
+        "app_key": "medical.glasses",
+        "erp_label": "Ko'zoynak holati",
+        "control": "vue-select",
+        "scope": "individual"
+      },
+      {
+        "app_key": "medical.psychologist",
+        "erp_label": "Psixolog kuzatuvidami",
+        "control": "vue-select",
+        "scope": "template",
+        "default_hint": "Yo'q"
+      }
+    ]
+  },
+  "repeated_fields": [
+    "Ota and Ona forms are 100% identical (same component #RelativeFormModal) -> one ParentForm model, filled twice",
+    "Fuqaroligi and Davlat share the same 256-item country list",
+    "Millatlar list (185) also appears on the student's own form (Millatlar *)",
+    "Viloyat -> Tuman -> Mahalla cascade appears in parent address and in student 'Yashash manzili' tab",
+    "5 'Kundalik faoliyatdagi qiyinchiliklar' fields share [Qiynalmaydi, Biroz qiynaladi, <X>da nuqsoni bor]",
+    "Yes/no lists: 'Uyda internet bormi?', 'Psixolog kuzatuvidami'"
+  ],
+  "note": "default_hint values are suggestions for the template UI, not facts about any student."
+}

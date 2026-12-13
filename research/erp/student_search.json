@@ -1,0 +1,34 @@
+{
+  "section": "student_search",
+  "route": "/PersonalInfo/Student",
+  "menu_path": ["Foydalanuvchilar maʼlumotnomasi", "O'quvchi"],
+  "researched_at": "2026-12-13",
+  "ui_stack": "Vue 2 + CoreUI sidebar + bootstrap-vue (ids __BVID__N are auto-generated, unstable) + vue-select (.vs__search); icons are bootstrap-icons <svg class='bi-*'>",
+  "auth": "login form at /user/login?redirect=...; no CAPTCHA observed; session survives in browser profile",
+  "fields": [
+    {"label": "Hujjat seriyasi", "kind": "custom-select", "tag": "input", "type": "search", "classes": "vs__search", "placeholder": "Hujjat seriyasi", "note": "vue-select; options not yet enumerated"},
+    {"label": "Hujjat raqami", "kind": "input", "tag": "input", "type": "text", "id": "__BVID__260 (unstable)", "placeholder": "Hujjat raqami"},
+    {"label": null, "kind": "custom-select", "tag": "input", "type": "search", "classes": "vs__search", "note": "2 unlabeled vue-selects near search — not yet enumerated"},
+    {"label": "Qidirish", "kind": "input", "tag": "input", "type": "text", "id": "__BVID__265 (unstable)", "placeholder": "Qidirish", "locator": "page.locator('.c-main').get_by_placeholder('Qidirish')  (the sidebar menu search .sidebar-search__input has the same placeholder)"},
+    {"label": "Page limit", "kind": "select", "tag": "select", "id": "PageLimitSelect", "options": [
+      {"label": "5", "value": "5"}, {"label": "10", "value": "10"}, {"label": "15", "value": "15"}, {"label": "20", "value": "20"},
+      {"label": "25", "value": "25"}, {"label": "50", "value": "50"}, {"label": "100", "value": "100"}]}
+  ],
+  "buttons": {
+    "search": "get_by_role('button', name='Qidirish')",
+    "status_filters": ["Hammasi", "Qo‘shimcha ma’lumotlar to‘ldirilgan", "Qo‘shimcha ma’lumotlar to‘ldirilmagan", "Tekshirilmagan", "Tekshirilgan", "Nogironligi", "Reestrda mavjud"],
+    "pagination": ["Oldingi", "Keyingi"],
+    "other": ["Orqaga", "Chop qilish", "14 yoshdan kattalar", "Yaratish"]
+  },
+  "results_table": {
+    "columns": ["Amallar", "ID", "To'liq nomlanishi", "Tug‘ilgan sanasi", "Jinsi", "Millatlar", "Fuqaroligi", "JSHSHIR raqami", "Seriyasi", "Raqami", "Tekshirilgan", "Telefon ma'lumotlari", "Viloyat", "Tuman", "Tashkilot", "Tashkilot STIRi", "Sinf", "Yaratgan foydalanuvchi", "Nogironligi", "Reestrda mavjud", "Reestr turi"],
+    "row_actions": "first cell: <a href='#'><svg class='bi-pencil'></a> = edit; plus check-circle / circle status icons",
+    "edit_locator": "row.locator('a:has(svg.bi-pencil)')",
+    "row_identity": "column 'ID' (ERP internal id) — stable key to match local students, never the name"
+  },
+  "bulk_import": {
+    "present": true,
+    "ui": "card 'Import' with <input type=file id=file class=custom-file-input> and button 'Fayl biriktirish' (modal with close ×)",
+    "status": "accepted format/template NOT yet researched — check before building custom fill automation"
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "section": "address_fields",
+  "researched_at": "2026-12-14",
+  "scope": "Toshkent viloyati -> Chirchiq shahri ONLY (per user)",
+  "forms": {
+    "student_yashash_manzili": {
+      "location": "student edit -> tab 'Yashash manzili *' (tab marked required) -> table [Viloyat, Tuman, Mahalla fuqarolar yig‘ini, Manzil, Amallar] -> pencil -> modal #AddModal2 (modal-lg)",
+      "add_button": "Qo‘shish (adds another address row)",
+      "buttons": [
+        "Orqaga (verified discards)",
+        "Saqlash (NOT pressed)"
+      ],
+      "fields": [
+        {
+          "label": "Viloyat",
+          "kind": "vue-select",
+          "required_marker": false
+        },
+        {
+          "label": "Tuman",
+          "kind": "vue-select",
+          "depends_on": "Viloyat"
+        },
+        {
+          "label": "Mahalla fuqarolar yig‘ini",
+          "kind": "vue-select",
+          "depends_on": "Tuman"
+        },
+        {
+          "label": "Manzil",
+          "kind": "input",
+          "type": "text",
+          "maxlength": null,
+          "note": "free text: street/house — no dictionary"
+        }
+      ],
+      "no_davlat_field": true
+    },
+    "parent_address": {
+      "location": "#RelativeFormModal block 'Yashash joyi ma'lumotlari'",
+      "fields": [
+        "Davlat*",
+        "Viloyat*",
+        "Tuman*",
+        "Mahalla fuqarolar yig‘ini",
+        "Manzil*"
+      ]
+    }
+  },
+  "shared_dictionaries": "student and parent forms use the same Viloyat/Tuman/Mahalla lists (same 14 regions; identical list sizes for same selection)",
+  "cascade": "Viloyat -> Tuman -> Mahalla; values chosen by click on li.vs__dropdown-option",
+  "values": {
+    "viloyat": "Toshkent viloyati",
+    "tuman": "Chirchiq shahri",
+    "mahalla_count": 49,
+    "mahalla_label_format": "'<code>-<stir>-<name>' or '<code>--<name>' (no STIR); ERP label must be selected verbatim",
+    "mahallalar": [
+      {
+        "label": "17010002--Zahiriddin Muhammad Bobur MFY",
+        "code": "17010002",
+        "stir": null,
+        "name": "Zahiriddin Muhammad Bobur MFY"
+      },
+      {
+        "label": "11200039--Hamza Hakimzoda Niyoziy MFY",
+        "code": "11200039",
+        "stir": null,
+        "name": "Hamza Hakimzoda Niyoziy MFY"
+      },
+      {
+        "label": "1724228832--YANGI O'ZBEKISTON MAHALLA FUQAROLAR YIG'INI",
+        "code": "1724228832",
+        "stir": null,
+        "name": "YANGI O'ZBEKISTON MAHALLA FUQAROLAR YIG'INI"
+      },
+      {
+        "label": "17109639-202818224-Учувчилар МФЙ",
+        "code": "17109639",
+        "stir": "202818224",
+        "name": "Учувчилар МФЙ"
+      },
+      {
+        "label": "17109480-202839736-Бобур",
+        "code": "17109480",
+        "stir": "202839736",
+        "name": "Бобур"
+      },
+      {
+        "label": "1710237877--M. ULUG'BEK mahalla fuqarolar yig'ini",
+        "code": "1710237877",
+        "stir": null,
+        "name": "M. ULUG'BEK mahalla fuqarolar yig'ini"
+      },
+      {
+        "label": "12030-204738060-Воҳид Ҳайдаров МФЙ",
+        "code": "12030",
+        "stir": "204738060",
+        "name": "Воҳид Ҳайдаров МФЙ"
+      },
+      {
+        "label": "17109468-202818248-Гулистон",
+        "code": "17109468",
+        "stir": "202818248",
+        "name": "Гулистон"
+      },
+      {
+        "label": "17109474-202835726-Иқбол",
+        "code": "17109474",
+        "stir": "202835726",
+        "name": "Иқбол"
+      },
+      {
+        "label": "17109646-202830338-Умид",
+        "code": "17109646",
+        "stir": "202830338",
+        "name": "Умид"
+      },
+      {
+        "label": "17109669-202826634-Гулзор",
+        "code": "17109669",
+        "stir": "202826634",
+        "name": "Гулзор"
+      },
+      {
+        "label": "17109675-202835654-Истиқлол",
+        "code": "17109675",
+        "stir": "202835654",
+        "name": "Истиқлол"
+      },
+      {
+        "label": "17109681-202835679-Ишонч",
+        "code": "17109681",
+        "stir": "202835679",
+        "name": "Ишонч"
+      },
+      {
+        "label": "17109652-202839696-Мурувват",
+        "code": "17109652",
+        "stir": "202839696",
+        "name": "Мурувват"
+      },
+      {
+        "label": "17109712-202871707-Семурғ",
+        "code": "17109712",
+        "stir": "202871707",
+        "name": "Семурғ"
+      },
+      {
+        "label": "17109729-202978549-Адолат",
+        "code": "17109729",
+        "stir": "202978549",
+        "name": "Адолат"
+      },
+      {
+        "label": "17109735-202872017-Навбаҳор",
+        "code": "17109735",
+        "stir": "202872017",
+        "name": "Навбаҳор"
+      },
+      {
+        "label": "17109758-202817185-Нур",
+        "code": "17109758",
+        "stir": "202817185",
+        "name": "Нур"
+      },
+      {
+        "label": "17109764-202701394-Шодлик",
+        "code": "17109764",
+        "stir": "202701394",
+        "name": "Шодлик"
+      },
+      {
+        "label": "17109770-202701441-Кимёгар",
+        "code": "17109770",
+        "stir": "202701441",
+        "name": "Кимёгар"
+      },
+      {
+        "label": "17109801-202701386-Ёшлик",
+        "code": "17109801",
+        "stir": "202701386",
+        "name": "Ёшлик"
+      },
+      {
+        "label": "17109818-202701798-Мир Алишер",
+        "code": "17109818",
+        "stir": "202701798",
+        "name": "Мир Алишер"
+      },
+      {
+        "label": "17109741-202613829-Мирзо Ғолиб",
+        "code": "17109741",
+        "stir": "202613829",
+        "name": "Мирзо Ғолиб"
+      },
+      {
+        "label": "17109623-202820476-Х.Мақсудов",
+        "code": "17109623",
+        "stir": "202820476",
+        "name": "Х.Мақсудов"
+      },
+      {
+        "label": "17109706-204991334-Чинор",
+        "code": "17109706",
+        "stir": "204991334",
+        "name": "Чинор"
+      },
+      {
+        "label": "17109698-202830384-Хумо",
+        "code": "17109698",
+        "stir": "202830384",
+        "name": "Хумо"
+      },
+      {
+        "label": "17109451-202820594-М.Улуғбек",
+        "code": "17109451",
+        "stir": "202820594",
+        "name": "М.Улуғбек"
+      },
+      {
+        "label": "17109528-202844715-Лола МФЙ",
+        "code": "17109528",
+        "stir": "202844715",
+        "name": "Лола МФЙ"
+      },
+      {
+        "label": "17109511-202844651-Юлдуз МФЙ",
+        "code": "17109511",
+        "stir": "202844651",
+        "name": "Юлдуз МФЙ"
+      },
+      {
+        "label": "17109847-203681697-Ҳаёт гули МФЙ",
+        "code": "17109847",
+        "stir": "203681697",
+        "name": "Ҳаёт гули МФЙ"
+      },
+      {
+        "label": "17109557-203683014-Камалак МФЙ",
+        "code": "17109557",
+        "stir": "203683014",
+        "name": "Камалак МФЙ"
+      },
+      {
+        "label": "17109574-203345164-Кабутар МФЙ",
+        "code": "17109574",
+        "stir": "203345164",
+        "name": "Кабутар МФЙ"
+      },
+      {
+        "label": "17109592-203683021-Хамза МФЙ",
+        "code": "17109592",
+        "stir": "203683021",
+        "name": "Хамза МФЙ"
+      },
+      {
+        "label": "17109540-203683884-Камолот МФЙ",
+        "code": "17109540",
+        "stir": "203683884",
+        "name": "Камолот МФЙ"
+      },
+      {
+        "label": "17109868-202701434-Шарқ МФЙ",
+        "code": "17109868",
+        "stir": "202701434",
+        "name": "Шарқ МФЙ"
+      },
+      {
+        "label": "17109600--Маърифат МФЙ",
+        "code": "17109600",
+        "stir": null,
+        "name": "Маърифат МФЙ"
+      },
+      {
+        "label": "17109586-204393105-Турон МФЙ",
+        "code": "17109586",
+        "stir": "204393105",
+        "name": "Турон МФЙ"
+      },
+      {
+        "label": "17109853-203681673-Дўстлик МФЙ",
+        "code": "17109853",
+        "stir": "203681673",
+        "name": "Дўстлик МФЙ"
+      },
+      {
+        "label": "17109534-202844802-Ифтиҳор МФЙ",
+        "code": "17109534",
+        "stir": "202844802",
+        "name": "Ифтиҳор МФЙ"
+      },
+      {
+        "label": "17109505-202844683-Бирлик МФЙ",
+        "code": "17109505",
+        "stir": "202844683",
+        "name": "Бирлик МФЙ"
+      },
+      {
+        "label": "17109793-203056341-Маъданият МФЙ",
+        "code": "17109793",
+        "stir": "203056341",
+        "name": "Маъданият МФЙ"
+      },
+      {
+        "label": "17109882-202821356-Бахт МФЙ",
+        "code": "17109882",
+        "stir": "202821356",
+        "name": "Бахт МФЙ"
+      },
+      {
+        "label": "17109563-302866581-Тинчлик МФЙ",
+        "code": "17109563",
+        "stir": "302866581",
+        "name": "Тинчлик МФЙ"
+      },
+      {
+        "label": "17109824-305399575-Қуёш МФЙ",
+        "code": "17109824",
+        "stir": "305399575",
+        "name": "Қуёш МФЙ"
+      },
+      {
+        "label": "17109830-202844644-Навруз МФЙ",
+        "code": "17109830",
+        "stir": "202844644",
+        "name": "Навруз МФЙ"
+      },
+      {
+        "label": "17109876-203683891-А.Яссавий МФЙ",
+        "code": "17109876",
+        "stir": "203683891",
+        "name": "А.Яссавий МФЙ"
+      },
+      {
+        "label": "17109617-204737878-Ғалаба МФЙ",
+        "code": "17109617",
+        "stir": "204737878",
+        "name": "Ғалаба МФЙ"
+      },
+      {
+        "label": "17109497-203043248-А.Темур МФЙ",
+        "code": "17109497",
+        "stir": "203043248",
+        "name": "А.Темур МФЙ"
+      },
+      {
+        "label": "17109787-302757227-Бахор МФЙ",
+        "code": "17109787",
+        "stir": "302757227",
+        "name": "Бахор МФЙ"
+      }
+    ]
+  },
+  "streets": {
+    "available_in_erp": false,
+    "reason": "Manzil is a free-text input; ERP offers no street list per mahalla",
+    "implication": "street lists must come from user/school data or an external source — not invented"
+  }
+}

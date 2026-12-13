@@ -1,0 +1,1761 @@
+{
+  "section": "relatives_mother",
+  "relation": "Ona",
+  "researched_at": "2026-12-13",
+  "navigation": [
+    "/PersonalInfo/Student -> search -> a:has(svg.bi-pencil)",
+    "tab a[role=tab] 'Qarindoshlari'",
+    "row td == 'Ona' -> svg.bi-pencil",
+    "modal #RelativeFormModal (modal-xl, modal-dialog-scrollable)"
+  ],
+  "qarindoshlari_table_columns": [
+    "Amallar",
+    "Qarindoshlik darajasi",
+    "Sharifi",
+    "Ismi",
+    "Otasining ismi",
+    "Tug‘ilgan sanasi",
+    "Vafot etgan sanasi"
+  ],
+  "qarindoshlari_tab_buttons": [
+    "Vasiyni olib kelish",
+    "Hujjatni yangilash"
+  ],
+  "modal_buttons": {
+    "save": "Saqlash (NOT pressed)",
+    "cancel": "Orqaga (verified: discards changes)",
+    "other": [
+      "Hujjatni yangilash",
+      "Qo‘shish",
+      "×"
+    ]
+  },
+  "interaction_notes": [
+    "vue-select opens on focus/mousedown of .vs__search only after scrollIntoView (modal is scrollable)",
+    "pick option: CLICK on li.vs__dropdown-option (mousedown does NOT select)",
+    "Escape inside vue-select bubbles to the bootstrap-vue modal and CLOSES it — never send Escape"
+  ],
+  "fields": [
+    {
+      "block": "F.I.Sh",
+      "label": "Sharifi / Ismi / Otasining ismi / Tug‘ilgan sanasi / JSHSHIR / Seriyasi",
+      "kind": "read-only text",
+      "note": "filled from E-GOV via 'Hujjatni yangilash'; not editable, not automated"
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Asosiy",
+      "label": "Millatlar",
+      "required": true,
+      "option_count": 185,
+      "options": [
+        {
+          "label": "Qirg'iz"
+        },
+        {
+          "label": "Rus"
+        },
+        {
+          "label": "Turkman"
+        },
+        {
+          "label": "Qozoq"
+        },
+        {
+          "label": "Ukrain"
+        },
+        {
+          "label": "Belarus"
+        },
+        {
+          "label": "Gruzin"
+        },
+        {
+          "label": "Ozarbayjon"
+        },
+        {
+          "label": "Eston"
+        },
+        {
+          "label": "Abxaz"
+        },
+        {
+          "label": "Boshqird"
+        },
+        {
+          "label": "Buryat"
+        },
+        {
+          "label": "Tatar"
+        },
+        {
+          "label": "Yahudiy"
+        },
+        {
+          "label": "Lo'li"
+        },
+        {
+          "label": "Arab"
+        },
+        {
+          "label": "Avstriyalik"
+        },
+        {
+          "label": "Alban"
+        },
+        {
+          "label": "Amerikalik"
+        },
+        {
+          "label": "Ingliz"
+        },
+        {
+          "label": "Vetnamlik"
+        },
+        {
+          "label": "Golland"
+        },
+        {
+          "label": "Ispan"
+        },
+        {
+          "label": "Italiyalik"
+        },
+        {
+          "label": "Xitoylik"
+        },
+        {
+          "label": "Koreys"
+        },
+        {
+          "label": "Polyak"
+        },
+        {
+          "label": "Rumin"
+        },
+        {
+          "label": "Fransuz"
+        },
+        {
+          "label": "Turk"
+        },
+        {
+          "label": "Xorvat"
+        },
+        {
+          "label": "Chex"
+        },
+        {
+          "label": "Yapon"
+        },
+        {
+          "label": "Mo‘g‘ul"
+        },
+        {
+          "label": "Uyg‘ur"
+        },
+        {
+          "label": "Serb"
+        },
+        {
+          "label": "Latish"
+        },
+        {
+          "label": "Litvalik"
+        },
+        {
+          "label": "Qalmoq"
+        },
+        {
+          "label": "Chechen"
+        },
+        {
+          "label": "Pokistonlik"
+        },
+        {
+          "label": "Hindistonlik"
+        },
+        {
+          "label": "Hazoray"
+        },
+        {
+          "label": "Nigeriyalik"
+        },
+        {
+          "label": "Shved"
+        },
+        {
+          "label": "Suriyalik"
+        },
+        {
+          "label": "Angolalik"
+        },
+        {
+          "label": "Qurama"
+        },
+        {
+          "label": "Tibetlik"
+        },
+        {
+          "label": "Lak ayoli"
+        },
+        {
+          "label": "Ugandalik"
+        },
+        {
+          "label": "Lao"
+        },
+        {
+          "label": "Shor"
+        },
+        {
+          "label": "Nivx ayoli"
+        },
+        {
+          "label": "Qrim tatari"
+        },
+        {
+          "label": "Latgal"
+        },
+        {
+          "label": "Panamalik"
+        },
+        {
+          "label": "Marakanlar"
+        },
+        {
+          "label": "Liviyalik"
+        },
+        {
+          "label": "Laz"
+        },
+        {
+          "label": "Manyika"
+        },
+        {
+          "label": "Fijilik"
+        },
+        {
+          "label": "Adigey"
+        },
+        {
+          "label": "Oltoy"
+        },
+        {
+          "label": "Bolqor"
+        },
+        {
+          "label": "Makedon"
+        },
+        {
+          "label": "Filippinlik"
+        },
+        {
+          "label": "Darg‘in"
+        },
+        {
+          "label": "Yazidiy"
+        },
+        {
+          "label": "Kabardin"
+        },
+        {
+          "label": "Qorachoy"
+        },
+        {
+          "label": "Karel"
+        },
+        {
+          "label": "Komi"
+        },
+        {
+          "label": "Komi-Permyak"
+        },
+        {
+          "label": "Mari"
+        },
+        {
+          "label": "Mordvin"
+        },
+        {
+          "label": "Osetin"
+        },
+        {
+          "label": "Tuvin"
+        },
+        {
+          "label": "Udmurt"
+        },
+        {
+          "label": "Xakas"
+        },
+        {
+          "label": "Cherkes"
+        },
+        {
+          "label": "Chuvash"
+        },
+        {
+          "label": "Yakut"
+        },
+        {
+          "label": "Tat"
+        },
+        {
+          "label": "Gagauz"
+        },
+        {
+          "label": "Lezgin"
+        },
+        {
+          "label": "Venger"
+        },
+        {
+          "label": "Dungan"
+        },
+        {
+          "label": "Finikiyalik"
+        },
+        {
+          "label": "Eronlik"
+        },
+        {
+          "label": "Qumuq"
+        },
+        {
+          "label": "Bolgar"
+        },
+        {
+          "label": "Koryak"
+        },
+        {
+          "label": "Nenet"
+        },
+        {
+          "label": "Ossuriy"
+        },
+        {
+          "label": "Qashg‘arlik"
+        },
+        {
+          "label": "Dog‘istonlik"
+        },
+        {
+          "label": "Avar"
+        },
+        {
+          "label": "Fin"
+        },
+        {
+          "label": "Kubalik"
+        },
+        {
+          "label": "Udi"
+        },
+        {
+          "label": "Jazoirlik"
+        },
+        {
+          "label": "Adjariyalik"
+        },
+        {
+          "label": "Abazin"
+        },
+        {
+          "label": "Bessarabiyalik"
+        },
+        {
+          "label": "Nogay"
+        },
+        {
+          "label": "Paragvaylik"
+        },
+        {
+          "label": "Agul"
+        },
+        {
+          "label": "Xemshil"
+        },
+        {
+          "label": "Xanti"
+        },
+        {
+          "label": "Efiop"
+        },
+        {
+          "label": "Tsaxur"
+        },
+        {
+          "label": "Slovak"
+        },
+        {
+          "label": "Qorayim"
+        },
+        {
+          "label": "Iordaniyalik"
+        },
+        {
+          "label": "Tsaxor"
+        },
+        {
+          "label": "Nanay"
+        },
+        {
+          "label": "Berber"
+        },
+        {
+          "label": "Мадьяр"
+        },
+        {
+          "label": "Nikaragualik"
+        },
+        {
+          "label": "Gonduras"
+        },
+        {
+          "label": "Indoneziyalik"
+        },
+        {
+          "label": "Hindu"
+        },
+        {
+          "label": "Kolumbiyalik"
+        },
+        {
+          "label": "Tolis"
+        },
+        {
+          "label": "Urdu"
+        },
+        {
+          "label": "Pushtun"
+        },
+        {
+          "label": "Тоголик"
+        },
+        {
+          "label": "Gvineyalik"
+        },
+        {
+          "label": "Rutul"
+        },
+        {
+          "label": "Ijor"
+        },
+        {
+          "label": "Livanlik"
+        },
+        {
+          "label": "Shveytsariyalik"
+        },
+        {
+          "label": "Dominikanlik"
+        },
+        {
+          "label": "Avstraliyalik"
+        },
+        {
+          "label": "Argentinalik"
+        },
+        {
+          "label": "Balilik"
+        },
+        {
+          "label": "Belujlar"
+        },
+        {
+          "label": "Braziliyalik"
+        },
+        {
+          "label": "Venesuelalik"
+        },
+        {
+          "label": "Ulch"
+        },
+        {
+          "label": "Malay"
+        },
+        {
+          "label": "Maltalik"
+        },
+        {
+          "label": "Meksikalik"
+        },
+        {
+          "label": "Norvegiyalik"
+        },
+        {
+          "label": "Panjoblik"
+        },
+        {
+          "label": "Qoraqalpoq"
+        },
+        {
+          "label": "Oʼzbek"
+        },
+        {
+          "label": "Tojik"
+        },
+        {
+          "label": "Moldovan"
+        },
+        {
+          "label": "Arman"
+        },
+        {
+          "label": "Afg‘on"
+        },
+        {
+          "label": "Yunon"
+        },
+        {
+          "label": "Nemis"
+        },
+        {
+          "label": "Kurd"
+        },
+        {
+          "label": "Fors"
+        },
+        {
+          "label": "Qrimchak"
+        },
+        {
+          "label": "Yugoslav"
+        },
+        {
+          "label": "Falastinlik"
+        },
+        {
+          "label": "Lak"
+        },
+        {
+          "label": "Tay"
+        },
+        {
+          "label": "Belgiyalik"
+        },
+        {
+          "label": "Ingush"
+        },
+        {
+          "label": "Tabasaran"
+        },
+        {
+          "label": "Somalilik"
+        },
+        {
+          "label": "Chukcha"
+        },
+        {
+          "label": "Shor"
+        },
+        {
+          "label": "Kumandin"
+        },
+        {
+          "label": "Even"
+        },
+        {
+          "label": "Keniyalik"
+        },
+        {
+          "label": "Nepallik"
+        },
+        {
+          "label": "Bengal"
+        },
+        {
+          "label": "Vepps"
+        },
+        {
+          "label": "Gavayilik"
+        },
+        {
+          "label": "Gaitilik"
+        },
+        {
+          "label": "Daniyalik"
+        },
+        {
+          "label": "Irlandiyalik"
+        },
+        {
+          "label": "Islandiyalik"
+        },
+        {
+          "label": "Kanadalik"
+        },
+        {
+          "label": "Kashmirlik"
+        },
+        {
+          "label": "Portugaliyalik"
+        },
+        {
+          "label": "Salvadorlik"
+        },
+        {
+          "label": "Misrlik"
+        },
+        {
+          "label": "Janubiy afrikalik"
+        },
+        {
+          "label": "Afar"
+        }
+      ]
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Asosiy",
+      "label": "Fuqaroligi",
+      "required": true,
+      "option_count": 256,
+      "options": [
+        {
+          "label": "БРИТАН. ТЕРРИТ."
+        },
+        {
+          "label": "ГЕРНСИ"
+        },
+        {
+          "label": "BELIZ"
+        },
+        {
+          "label": "BELORUS"
+        },
+        {
+          "label": "BELGIYA"
+        },
+        {
+          "label": "ALBANIYA"
+        },
+        {
+          "label": "ANDORRA"
+        },
+        {
+          "label": "GIBRALTAR"
+        },
+        {
+          "label": "GONDURAS"
+        },
+        {
+          "label": "GRETSIYA"
+        },
+        {
+          "label": "GRENADA"
+        },
+        {
+          "label": "GRENLANDIYA"
+        },
+        {
+          "label": "GRUZIYA"
+        },
+        {
+          "label": "GUAM"
+        },
+        {
+          "label": "DANIYA"
+        },
+        {
+          "label": "ANTIGUA VA BARBUDA"
+        },
+        {
+          "label": "BENIN"
+        },
+        {
+          "label": "ARGENTINA"
+        },
+        {
+          "label": "BOLGARIYA"
+        },
+        {
+          "label": "BERMUD OROLLARI"
+        },
+        {
+          "label": "BOLIVIYA"
+        },
+        {
+          "label": "BOSNIYA VA GERSEGOVINA"
+        },
+        {
+          "label": "BOTSVANA"
+        },
+        {
+          "label": "BRAZILIYA"
+        },
+        {
+          "label": "BRITANIYA VIRGINIYA OROLLARI"
+        },
+        {
+          "label": "BRUNEY-DORUSSALOM"
+        },
+        {
+          "label": "ANTARKTIKA"
+        },
+        {
+          "label": "BURKINA-FASO"
+        },
+        {
+          "label": "BUTAN"
+        },
+        {
+          "label": "VANUATU"
+        },
+        {
+          "label": "VATIKAN SHAHAR - DAVLATI"
+        },
+        {
+          "label": "VENGRIYA"
+        },
+        {
+          "label": "VENESUELA"
+        },
+        {
+          "label": "BURUNDI"
+        },
+        {
+          "label": "VETNAM"
+        },
+        {
+          "label": "VIRGINIYA OROLLARI"
+        },
+        {
+          "label": "GAITI"
+        },
+        {
+          "label": "GAMBIYA"
+        },
+        {
+          "label": "GVADELUPA"
+        },
+        {
+          "label": "GVATEMALA"
+        },
+        {
+          "label": "GVINEYA-BISAU"
+        },
+        {
+          "label": "GVINEYA"
+        },
+        {
+          "label": "ANGILYA"
+        },
+        {
+          "label": "GABON"
+        },
+        {
+          "label": "AMERIKALI SAMOA"
+        },
+        {
+          "label": "GAYANA"
+        },
+        {
+          "label": "OZARBAYJON"
+        },
+        {
+          "label": "OLMONIYA"
+        },
+        {
+          "label": "AVSTRALIYA"
+        },
+        {
+          "label": "ARUBA"
+        },
+        {
+          "label": "AFG‘ONISTON"
+        },
+        {
+          "label": "BAGAM OROLLARI"
+        },
+        {
+          "label": "BANGLADESH"
+        },
+        {
+          "label": "BARBADOS"
+        },
+        {
+          "label": "BAXREYN"
+        },
+        {
+          "label": "ДЖЕРСИ"
+        },
+        {
+          "label": "ISROIL"
+        },
+        {
+          "label": "МАЛЫЕ ТИХООК. ОСТРОВА (США)"
+        },
+        {
+          "label": "MAYOTTA"
+        },
+        {
+          "label": "MISR"
+        },
+        {
+          "label": "G‘ARBIY SAXARA"
+        },
+        {
+          "label": "МАКАО"
+        },
+        {
+          "label": "ITALIYA"
+        },
+        {
+          "label": "MALAVI"
+        },
+        {
+          "label": "DJIBUTI"
+        },
+        {
+          "label": "HINDISTON"
+        },
+        {
+          "label": "MALDIVI"
+        },
+        {
+          "label": "IORDANIYA"
+        },
+        {
+          "label": "IRLANDIYA"
+        },
+        {
+          "label": "IROQ"
+        },
+        {
+          "label": "ISLANDIYA"
+        },
+        {
+          "label": "ISPANIYA"
+        },
+        {
+          "label": "QIRG‘IZISTON"
+        },
+        {
+          "label": "YEMEN"
+        },
+        {
+          "label": "KABO-VERDE"
+        },
+        {
+          "label": "KAYMAN OROLLARI"
+        },
+        {
+          "label": "KAMBODJA"
+        },
+        {
+          "label": "KAMERUN"
+        },
+        {
+          "label": "KANADA"
+        },
+        {
+          "label": "QATAR"
+        },
+        {
+          "label": "KENIYA"
+        },
+        {
+          "label": "KIPR"
+        },
+        {
+          "label": "KIRIBATI"
+        },
+        {
+          "label": "KOLUMBIYA"
+        },
+        {
+          "label": "KOKOS OROLLARI"
+        },
+        {
+          "label": "KOREYS XALQ DEMOKRATIK RESPUBLIKASI"
+        },
+        {
+          "label": "KOMOR OROLLARI"
+        },
+        {
+          "label": "LIXTENSHTEYN"
+        },
+        {
+          "label": "MAKEDONIYA"
+        },
+        {
+          "label": "KOREYA RESPUBLIKASI"
+        },
+        {
+          "label": "KOSTA-RIKA"
+        },
+        {
+          "label": "KOT-D`IVUAR"
+        },
+        {
+          "label": "KUBA"
+        },
+        {
+          "label": "LATVIYA"
+        },
+        {
+          "label": "LAOS XALQ DEMOKRATIK RESPUBLIKASI"
+        },
+        {
+          "label": "ЛЕСОТО"
+        },
+        {
+          "label": "LIBERIYA"
+        },
+        {
+          "label": "LIVAN"
+        },
+        {
+          "label": "INDONEZIYA"
+        },
+        {
+          "label": "XITOY"
+        },
+        {
+          "label": "LITVA"
+        },
+        {
+          "label": "KONGO DEMOKRATIK RESPUBLIKASI"
+        },
+        {
+          "label": "LYUKSEMBURG"
+        },
+        {
+          "label": "MAVRIKIY"
+        },
+        {
+          "label": "DOMINIKAN RESPUBLIKASI"
+        },
+        {
+          "label": "DOMINIKA"
+        },
+        {
+          "label": "ZAMBIYA"
+        },
+        {
+          "label": "ZIMBABVE"
+        },
+        {
+          "label": "MAVRITANIYA"
+        },
+        {
+          "label": "О-В РОЖДЕСТВА"
+        },
+        {
+          "label": "СЕН-ПЬЕР И МИКЕЛОН"
+        },
+        {
+          "label": "MEKSIKA"
+        },
+        {
+          "label": "YANGI ZELANDIYA"
+        },
+        {
+          "label": "MIKRONEZIYA FEDERATIV SHTATLARI"
+        },
+        {
+          "label": "MOZAMBIK"
+        },
+        {
+          "label": "MEN OROLI"
+        },
+        {
+          "label": "MALTA"
+        },
+        {
+          "label": "SEYSHEL OROLLARI"
+        },
+        {
+          "label": "BIRLASHGAN ARAB AMIRLIKLARI"
+        },
+        {
+          "label": "MAROKKO"
+        },
+        {
+          "label": "MARTINIKA"
+        },
+        {
+          "label": "MUQADDAS ELENA OROLI"
+        },
+        {
+          "label": "OMON"
+        },
+        {
+          "label": "MYANMA"
+        },
+        {
+          "label": "SHIMOLIY MARIAN OROLLARI"
+        },
+        {
+          "label": "KUKA OROLLARI"
+        },
+        {
+          "label": "NAMIBIYA"
+        },
+        {
+          "label": "NAURU"
+        },
+        {
+          "label": "NEPAL"
+        },
+        {
+          "label": "NIGER"
+        },
+        {
+          "label": "NIGERIYA"
+        },
+        {
+          "label": "NIDERLAND"
+        },
+        {
+          "label": "NIDERLAND ANTIL OROLLARI"
+        },
+        {
+          "label": "NIUE"
+        },
+        {
+          "label": "NORVEGIYA"
+        },
+        {
+          "label": "MO‘G‘ILISTON"
+        },
+        {
+          "label": "NORFOLK OROLI"
+        },
+        {
+          "label": "PALAU"
+        },
+        {
+          "label": "PITKERN"
+        },
+        {
+          "label": "POKISTON"
+        },
+        {
+          "label": "POLSHA"
+        },
+        {
+          "label": "PORTUGALIYA"
+        },
+        {
+          "label": "NIKARAGUA"
+        },
+        {
+          "label": "PUERTO-RIKO"
+        },
+        {
+          "label": "MOLDOVA RESPUBLIKASI"
+        },
+        {
+          "label": "MONAKO"
+        },
+        {
+          "label": "MONTSERRAT"
+        },
+        {
+          "label": "REYUNON"
+        },
+        {
+          "label": "PALESTINA"
+        },
+        {
+          "label": "ROSSIYA FEDERATSIYASI"
+        },
+        {
+          "label": "RUANDA"
+        },
+        {
+          "label": "RUMINIYA"
+        },
+        {
+          "label": "SAMOA"
+        },
+        {
+          "label": "SAN-MARINO"
+        },
+        {
+          "label": "SAN-TOME VA PRINSIPI"
+        },
+        {
+          "label": "SAUDIYA ARABISTONI"
+        },
+        {
+          "label": "SVAZILEND"
+        },
+        {
+          "label": "SENEGAL"
+        },
+        {
+          "label": "SENT-KITS VA NEVIS"
+        },
+        {
+          "label": "SENT-LYUSIYA"
+        },
+        {
+          "label": "США"
+        },
+        {
+          "label": "ТИМОР-ЛЕСТЕ"
+        },
+        {
+          "label": "ФР. ЮЖНЫЕ ТЕРРИТОРИИ"
+        },
+        {
+          "label": "ШПИЦБЕРГЕН И ЯН-МАЙЕН"
+        },
+        {
+          "label": "ЭЛАНДСКИЕ ОСТРОВА"
+        },
+        {
+          "label": "ЮЖНАЯ ДЖОРДЖИЯ И ЮЖНЫЕ САНДВИЧЕВЫ ОСТРОВА"
+        },
+        {
+          "label": "ERITREYA"
+        },
+        {
+          "label": "ESTONIYA"
+        },
+        {
+          "label": "TOKELAU"
+        },
+        {
+          "label": "TOJIKISTON"
+        },
+        {
+          "label": "YAPONIYA"
+        },
+        {
+          "label": "O‘ZBEKISTON"
+        },
+        {
+          "label": "TUVALU"
+        },
+        {
+          "label": "SOMALI"
+        },
+        {
+          "label": "SLOVENIYA"
+        },
+        {
+          "label": "SUDAN"
+        },
+        {
+          "label": "MARKAZIY AFRIKA RESPUBLIKASI"
+        },
+        {
+          "label": "SURINAM"
+        },
+        {
+          "label": "SERRA-LEONE"
+        },
+        {
+          "label": "TAILAND"
+        },
+        {
+          "label": "TAYVAN"
+        },
+        {
+          "label": "TANZANIYA BIRLASHGAN RESPUBLIKASI"
+        },
+        {
+          "label": "CHAD"
+        },
+        {
+          "label": "SALVADOR"
+        },
+        {
+          "label": "TERKS VA KAYKOS OROLLARI"
+        },
+        {
+          "label": "GVINEYA EKVATORIAL RESPUBLIKASI"
+        },
+        {
+          "label": "TOGO"
+        },
+        {
+          "label": "YAMAYKA"
+        },
+        {
+          "label": "EKVADOR"
+        },
+        {
+          "label": "TONGA"
+        },
+        {
+          "label": "EFIOPIYA"
+        },
+        {
+          "label": "TUNIS"
+        },
+        {
+          "label": "TURKIYA"
+        },
+        {
+          "label": "TURKMANISTON"
+        },
+        {
+          "label": "UGANDA"
+        },
+        {
+          "label": "UKRAINA"
+        },
+        {
+          "label": "UOLLIS VA FUTUNA OROLLARI"
+        },
+        {
+          "label": "URUGVAY"
+        },
+        {
+          "label": "FARER OROLLARI"
+        },
+        {
+          "label": "FIDJI"
+        },
+        {
+          "label": "FILIPPIN"
+        },
+        {
+          "label": "FINLYANDIYA"
+        },
+        {
+          "label": "CHEXIYA RESPUBLIKASI"
+        },
+        {
+          "label": "FOLKLEND OROLLARI"
+        },
+        {
+          "label": "JANUBIY AFRIKA RESPUBLIKASI"
+        },
+        {
+          "label": "FRANSIYA POLINEZIYASI"
+        },
+        {
+          "label": "FRANSIYA"
+        },
+        {
+          "label": "CHILI"
+        },
+        {
+          "label": "SHVEYSARIYA"
+        },
+        {
+          "label": "SHVETSIYA"
+        },
+        {
+          "label": "XERD VA MAKDONALD OROLLARI"
+        },
+        {
+          "label": "XARVATIYA"
+        },
+        {
+          "label": "SLOVAKIYA"
+        },
+        {
+          "label": "MARSHAL OROLLARI"
+        },
+        {
+          "label": "GONKONG"
+        },
+        {
+          "label": "JAZOIR"
+        },
+        {
+          "label": "MADAGASKAR"
+        },
+        {
+          "label": "MALAYZIYA"
+        },
+        {
+          "label": "MALI"
+        },
+        {
+          "label": "QOZOG‘ISTON"
+        },
+        {
+          "label": "QUVAYT"
+        },
+        {
+          "label": "SOLOMONOV OROLLARI"
+        },
+        {
+          "label": "SENT-VINSENT VA GRENADINLAR"
+        },
+        {
+          "label": "SENT-PER VA MIKELON"
+        },
+        {
+          "label": "FUQAROLIGI BO‘LMAGAN SHAXS"
+        },
+        {
+          "label": "ARMANISTON"
+        },
+        {
+          "label": "BUVE OROLI"
+        },
+        {
+          "label": "GANA"
+        },
+        {
+          "label": "FRANSIYA GVIANASI"
+        },
+        {
+          "label": "SHRI-LANKA"
+        },
+        {
+          "label": "ERON ISLOM RESPUBLIKASI"
+        },
+        {
+          "label": "ZOIR RESPUBLIKASI"
+        },
+        {
+          "label": "NEYTRALNAYA ZONA"
+        },
+        {
+          "label": "YUGOSLAVIYA"
+        },
+        {
+          "label": "YANGI KALEDONIYA"
+        },
+        {
+          "label": "TRINIDAD VA TOBAGO"
+        },
+        {
+          "label": "LIVIYA ARAB JAMAXIRIYASI"
+        },
+        {
+          "label": "SERBIYA"
+        },
+        {
+          "label": "CHERNOGORIYA"
+        },
+        {
+          "label": "ANGOLA XALQ RESPUBLIKASI"
+        },
+        {
+          "label": "AMERIKA QO‘SHMA SHTATLARI"
+        },
+        {
+          "label": "SHARQIY TIMOR"
+        },
+        {
+          "label": "PANAMA"
+        },
+        {
+          "label": "PAPUA-YANGI GVINEYA"
+        },
+        {
+          "label": "SHPITSBERGEN VA YAN-MAYEN OROLLARI"
+        },
+        {
+          "label": "PARAGVAY"
+        },
+        {
+          "label": "PERU"
+        },
+        {
+          "label": "BUYUK BRITANIYA"
+        },
+        {
+          "label": "JAR"
+        },
+        {
+          "label": "SINGAPUR"
+        },
+        {
+          "label": "SIRIYA ARAB RESPUBLIKASI"
+        },
+        {
+          "label": "КАБО ВЕРДЕ РЕСПУБЛИКА"
+        },
+        {
+          "label": "НАРОДНО ДЕМОКРАТИЧЕСКАЯ РЕСПУБЛИКА КОРЕЯ"
+        },
+        {
+          "label": "ABHAZIYA"
+        },
+        {
+          "label": "Angola"
+        },
+        {
+          "label": "AVSTRIYA"
+        }
+      ],
+      "note": "same list as Davlat"
+    },
+    {
+      "block": "Asosiy",
+      "label": "Telefon raqami",
+      "kind": "input",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "+998-(__)___-__-__",
+      "required": false,
+      "id": "uid-* (generated, unstable)",
+      "mask": "+998-(__)___-__-__",
+      "sensitive": true
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Asosiy",
+      "label": "Holati",
+      "required": true,
+      "option_count": 3,
+      "options": [
+        {
+          "label": "Tasdiqlangan Shaxs haqidagi ma’lumotlar"
+        },
+        {
+          "label": "Vaqtinchalik"
+        },
+        {
+          "label": "Noto‘g‘ri ma’lumot"
+        }
+      ]
+    },
+    {
+      "block": "Asosiy",
+      "label": "Vafot etgan",
+      "kind": "checkbox",
+      "tag": "input",
+      "type": "checkbox",
+      "name": "relative-hasdied",
+      "value": "true",
+      "required": false,
+      "note": "switch with labels 'Vafot etgan' / 'Yo'q' (single checkbox)"
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Yashash joyi ma'lumotlari",
+      "label": "Davlat",
+      "required": true,
+      "option_count": 256,
+      "options_ref": "same as Fuqaroligi"
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Yashash joyi ma'lumotlari",
+      "label": "Viloyat",
+      "required": true,
+      "option_count": 14,
+      "options": [
+        {
+          "label": "Qoraqalpogʼiston Respublikasi"
+        },
+        {
+          "label": "Andijon viloyati"
+        },
+        {
+          "label": "Buxoro viloyati"
+        },
+        {
+          "label": "Jizzax viloyati"
+        },
+        {
+          "label": "Qashqadaryo viloyati"
+        },
+        {
+          "label": "Navoiy viloyati"
+        },
+        {
+          "label": "Namangan viloyati"
+        },
+        {
+          "label": "Samarqand viloyati"
+        },
+        {
+          "label": "Surxondaryo viloyati"
+        },
+        {
+          "label": "Sirdaryo viloyati"
+        },
+        {
+          "label": "Toshkent viloyati"
+        },
+        {
+          "label": "Fargʼona viloyati"
+        },
+        {
+          "label": "Xorazm viloyati"
+        },
+        {
+          "label": "Toshkent shahar"
+        }
+      ],
+      "depends_on": [
+        "Davlat"
+      ]
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Yashash joyi ma'lumotlari",
+      "label": "Tuman",
+      "required": true,
+      "depends_on": [
+        "Viloyat"
+      ],
+      "options": "dependent list — options depend on parent selection; not recorded (would reveal the person's data)"
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Yashash joyi ma'lumotlari",
+      "label": "Mahalla fuqarolar yig‘ini",
+      "required": false,
+      "depends_on": [
+        "Tuman"
+      ],
+      "options": "dependent list — options depend on parent selection; not recorded (would reveal the person's data)",
+      "option_format": "'<code>-<stir>-<name>'"
+    },
+    {
+      "block": "Yashash joyi ma'lumotlari",
+      "label": "Manzil",
+      "kind": "input",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "Manzil",
+      "required": true,
+      "id": "uid-* (generated, unstable)",
+      "sensitive": true
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Ta'lim",
+      "label": "Ta'lim turi",
+      "required": false,
+      "option_count": 5,
+      "options": [
+        {
+          "label": "O‘rta maxsus"
+        },
+        {
+          "label": "Professional Ta'lim"
+        },
+        {
+          "label": "Oliy ta'lim"
+        },
+        {
+          "label": "Ixtisoslashtirilgan maktab"
+        },
+        {
+          "label": "11 yillik ta'lim"
+        }
+      ]
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Ta'lim",
+      "label": "Tashkilot turi",
+      "required": false,
+      "depends_on": [
+        "Ta'lim turi"
+      ],
+      "options_by_talim_turi": {
+        "O‘rta maxsus": [
+          "Litsey"
+        ],
+        "Professional Ta'lim": [
+          "Kollej",
+          "Kasb-hunar maktabi",
+          "Texnikum",
+          "Kasb-hunar kolleji"
+        ],
+        "Oliy ta'lim": [
+          "Institut",
+          "Universitet",
+          "Akademiya",
+          "Harbiy bilim yurti"
+        ],
+        "Ixtisoslashtirilgan maktab": [
+          "Ixtisoslashtirilgan maktab",
+          "Temurbeklar maktabi",
+          "Badiiy akademiya ixtisoslashtirilgan maktab-internati",
+          "Madaniyat vazirligi ixtisoslashtirilgan maktab-internati"
+        ],
+        "11 yillik ta'lim": []
+      },
+      "note": "sets institutionTypeId for Tashkilot nomi search"
+    },
+    {
+      "block": "Ta'lim",
+      "label": "Tashkilot nomi",
+      "kind": "vselect2-remote",
+      "tag": "div.vselect2 > input.vselect2__search",
+      "type": "text",
+      "placeholder": "Quyidagilardan tanlang...",
+      "required": false,
+      "options": "remote, paged (50) virtual list (.vue-recycle-scroller, items .vselect2__option)",
+      "data_source": "GET erp-api.maktab.uz/mvdiplom/InstitutionOldNames/GetAllInstitutionOld?PageLimit=50&Search=<q>&offset=<n>&institutionTypeId=<id>",
+      "observed_samples": [
+        "Chirchiq shahar kasb-hunar maktabi",
+        "Olot qishloq xo'jaligi kasb-hunar kolleji",
+        "Olot politexnika va sport kasb-hunar kolleji",
+        "Olot xizmat ko'rsatish kasb-hunar kolleji",
+        "Olot tuman kasb-hunar maktabi",
+        "Olot iqtisodiyot kasb-hunar kolleji"
+      ],
+      "note": "See autocomplete_research.md. Phase-1 search failure was caused by the collapsed diploma item (width 0), not by synthetic events.",
+      "depends_on": [
+        "Tashkilot turi (institutionTypeId)"
+      ]
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Ta'lim",
+      "label": "Darajasi",
+      "required": false,
+      "depends_on": [
+        "Ta'lim turi"
+      ],
+      "options_by_talim_turi": {
+        "O‘rta maxsus": [
+          "Litsey",
+          "Kasb-hunar kolleji"
+        ],
+        "Professional Ta'lim": [
+          "Kasb-hunar maktabi",
+          "Kollej",
+          "Texnikum"
+        ],
+        "Oliy ta'lim": [
+          "Bakalavr",
+          "Magistratura",
+          "Mutaxassislik"
+        ],
+        "Ixtisoslashtirilgan maktab": [
+          "Temurbeklar maktabi",
+          "Badiiy akademiya ixtisoslashtirilgan maktab-internati",
+          "Madaniyat vazirligi ixtisoslashtirilgan maktab-internati"
+        ],
+        "11 yillik ta'lim": []
+      }
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Ta'lim",
+      "label": "Mutaxassisligi",
+      "required": false,
+      "depends_on": [
+        "Tashkilot nomi"
+      ],
+      "options": "per institution: GET /mvdiplom/Speciality/GetAll?institutionId=<id>"
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Ta'lim",
+      "label": "Ta'lim shakli",
+      "required": false,
+      "depends_on": [],
+      "options": [
+        {
+          "label": "Kunduzgi"
+        },
+        {
+          "label": "Kechki"
+        },
+        {
+          "label": "Sirtqi"
+        },
+        {
+          "label": "Dual ta'lim"
+        }
+      ]
+    },
+    {
+      "kind": "vue-select",
+      "tag": "div.v-select > input.vs__search",
+      "type": "search",
+      "name": null,
+      "id": null,
+      "searchable": true,
+      "multiple": false,
+      "block": "Ta'lim",
+      "label": "Diplom turi",
+      "required": false,
+      "option_count": 2,
+      "options": [
+        {
+          "label": "Imtiyozli diplom"
+        },
+        {
+          "label": "Oddiy diplom"
+        }
+      ]
+    }
+  ],
+  "education_is_list_of_diplomas": "each diploma = .diplom-head + .collapse; 'Qo‘shish' adds one",
+  "correction": "2026-12-13 Phase 2: dependencies corrected (Phase 1 used mousedown which does not select)"
+}

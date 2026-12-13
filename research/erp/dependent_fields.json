@@ -1,0 +1,175 @@
+{
+  "section": "dependent_fields",
+  "researched_at": "2026-12-13",
+  "method": "unsaved copy of a new diploma item ('Qo‘shish') in #RelativeFormModal; options switched via click; closed with Orqaga; hash verified",
+  "correction_of_phase1": "Phase 1 claimed Ta'lim turi does not affect dependents — WRONG: Phase 1 used mousedown, which does not select in vue-select. Selection requires click.",
+  "education": {
+    "dependency_chain": [
+      "Ta'lim turi -> Tashkilot turi options",
+      "Ta'lim turi -> Darajasi options (independent of Tashkilot turi)",
+      "Tashkilot turi -> institutionTypeId -> Tashkilot nomi search scope",
+      "Tashkilot nomi (institutionId) -> Mutaxassisligi via GET /mvdiplom/Speciality/GetAll?institutionId=<id>"
+    ],
+    "independent": [
+      "Ta'lim shakli: always [Kunduzgi, Kechki, Sirtqi, Dual ta'lim]",
+      "Diplom turi: always [Imtiyozli diplom, Oddiy diplom]"
+    ],
+    "by_talim_turi": [
+      {
+        "talim_turi": "O‘rta maxsus",
+        "tashkilot_turi_options": [
+          {
+            "tashkilot_turi": "Litsey",
+            "institutionTypeId": null,
+            "first_page_items": 50
+          }
+        ],
+        "darajasi_options": [
+          "Litsey",
+          "Kasb-hunar kolleji"
+        ],
+        "talim_shakli_options": [
+          "Kunduzgi",
+          "Kechki",
+          "Sirtqi",
+          "Dual ta'lim"
+        ],
+        "diplom_turi_options": [
+          "Imtiyozli diplom",
+          "Oddiy diplom"
+        ]
+      },
+      {
+        "talim_turi": "Professional Ta'lim",
+        "tashkilot_turi_options": [
+          {
+            "tashkilot_turi": "Kollej",
+            "institutionTypeId": null,
+            "first_page_items": 50
+          },
+          {
+            "tashkilot_turi": "Kasb-hunar maktabi",
+            "institutionTypeId": "5",
+            "first_page_items": 50
+          },
+          {
+            "tashkilot_turi": "Texnikum",
+            "institutionTypeId": null,
+            "first_page_items": 50
+          },
+          {
+            "tashkilot_turi": "Kasb-hunar kolleji",
+            "institutionTypeId": null,
+            "first_page_items": null
+          }
+        ],
+        "darajasi_options": [
+          "Kasb-hunar maktabi",
+          "Kollej",
+          "Texnikum"
+        ],
+        "talim_shakli_options": [
+          "Kunduzgi",
+          "Kechki",
+          "Sirtqi",
+          "Dual ta'lim"
+        ],
+        "diplom_turi_options": [
+          "Imtiyozli diplom",
+          "Oddiy diplom"
+        ]
+      },
+      {
+        "talim_turi": "Oliy ta'lim",
+        "tashkilot_turi_options": [
+          {
+            "tashkilot_turi": "Institut",
+            "institutionTypeId": null,
+            "first_page_items": 50
+          },
+          {
+            "tashkilot_turi": "Universitet",
+            "institutionTypeId": null,
+            "first_page_items": 50
+          },
+          {
+            "tashkilot_turi": "Akademiya",
+            "institutionTypeId": null,
+            "first_page_items": 27
+          },
+          {
+            "tashkilot_turi": "Harbiy bilim yurti",
+            "institutionTypeId": "8",
+            "first_page_items": 5
+          }
+        ],
+        "darajasi_options": [
+          "Bakalavr",
+          "Magistratura",
+          "Mutaxassislik"
+        ],
+        "talim_shakli_options": [
+          "Kunduzgi",
+          "Kechki",
+          "Sirtqi",
+          "Dual ta'lim"
+        ],
+        "diplom_turi_options": [
+          "Imtiyozli diplom",
+          "Oddiy diplom"
+        ]
+      },
+      {
+        "talim_turi": "Ixtisoslashtirilgan maktab",
+        "tashkilot_turi_options": [
+          {
+            "tashkilot_turi": "Ixtisoslashtirilgan maktab",
+            "institutionTypeId": null,
+            "first_page_items": 50
+          },
+          {
+            "tashkilot_turi": "Temurbeklar maktabi",
+            "institutionTypeId": null,
+            "first_page_items": null
+          },
+          {
+            "tashkilot_turi": "Badiiy akademiya ixtisoslashtirilgan maktab-internati",
+            "institutionTypeId": null,
+            "first_page_items": null
+          },
+          {
+            "tashkilot_turi": "Madaniyat vazirligi ixtisoslashtirilgan maktab-internati",
+            "institutionTypeId": "13",
+            "first_page_items": 7
+          }
+        ],
+        "darajasi_options": [
+          "Temurbeklar maktabi",
+          "Badiiy akademiya ixtisoslashtirilgan maktab-internati",
+          "Madaniyat vazirligi ixtisoslashtirilgan maktab-internati"
+        ],
+        "talim_shakli_options": [
+          "Kunduzgi",
+          "Kechki",
+          "Sirtqi",
+          "Dual ta'lim"
+        ],
+        "diplom_turi_options": [
+          "Imtiyozli diplom",
+          "Oddiy diplom"
+        ]
+      },
+      {
+        "talim_turi": "11 yillik ta'lim",
+        "tashkilot_turi_options": [],
+        "darajasi_options": [],
+        "talim_shakli_options": [],
+        "diplom_turi_options": []
+      }
+    ],
+    "institutionTypeId_note": "ids only observed when the list was not cached; null = not observed, not 'absent'",
+    "mutaxassisligi": "per institution; full list not enumerable without picking every institution — sample institution gave ~60 specialties",
+    "diploma_items": "education is a LIST of diplomas (.diplom-head + .collapse per item); 'Qo‘shish' adds an item pre-filled as a copy of the existing one"
+  },
+  "address": "see address_fields.json"
+}
