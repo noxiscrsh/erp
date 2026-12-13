@@ -41,7 +41,9 @@ def ensure_login(page: Page) -> None:
     page.wait_for_load_state("networkidle")
     if "/user/login" in page.url:
         print(">>> Brauzerda ERP ga kiring (login/parol). Kutyapman...")
-        page.wait_for_url(re.compile(r".*/dashboard.*"), timeout=0)
+        # any page after the login form counts: ERP may land on another page than /dashboard (role, first login)
+        page.wait_for_url(lambda u: "/user/login" not in u, timeout=0)
+        page.wait_for_load_state("networkidle")
 
 
 def _exact(text: str) -> re.Pattern:
