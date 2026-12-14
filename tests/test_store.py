@@ -81,3 +81,32 @@ def test_matches_query():
     from sdm.erp import matches_query
     assert matches_query("Chirchiq O‘qituvchilar kolleji", "chirchiq o'qit")
     assert not matches_query("Toshkent kolleji", "chirchiq")
+
+
+def test_same_text_is_script_blind():
+    from sdm.erp import same_text
+    assert same_text("Ўзбек", "Oʼzbek")
+    assert same_text("Тошкент вилояти", "Toshkent viloyati")
+    assert same_text("Ота ва она билан", "Ota va ona bilan")
+    assert same_text("Чирчиқ шаҳри", "Chirchiq shahri")
+    assert same_text("ЎЗБЕКИСТОН", "O‘ZBEKISTON")
+    assert same_text("Ота", "Ota") and not same_text("Она", "Ota")
+    assert not same_text("Рус", "Oʼzbek")
+
+
+def test_to_cyrillic_and_institution_names():
+    from sdm.erp import same_text, to_cyrillic
+    assert to_cyrillic("Chirchiq sanoat") == "чирчиқ саноат"
+    assert to_cyrillic("O‘zbekiston g‘alla") == "ўзбекистон ғалла"
+    assert same_text("Чирчиқ саноат касб-хунар коллежи", "Chirchiq sanoat kasb-hunar kolleji")
+    assert same_text("Касб-ҳунар мактаби", "Kasb-hunar maktabi")
+
+
+def test_pick_exact_then_single_near_match():
+    from sdm.erp import pick
+    opts = ["Электр стансиялар ва подстансиялар электр жиҳозлари", "Электр тармоқлари ва жиҳозларини ишлатиш", "Электромонтёр"]
+    assert pick(opts, "Electromontyor") is None  # not near enough
+    assert pick(opts, "Elektr tarmoqlari va jihozlari ishlatish") == 1
+    assert pick(opts + [opts[1]], "Elektr tarmoqlari va jihozlari ishlatish") == 1  # duplicates are no rivals
+    assert pick(["Рус", "Ўзбек"], "Oʼzbek") == 1
+    assert pick(["Kollej 1", "Kollej 2"], "Kollej 3") is None  # two rivals -> no guess

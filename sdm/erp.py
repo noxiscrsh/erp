@@ -1,4 +1,5 @@
 """Playwright actions on erp.maktab.uz. DOM locators only; never Escape (it closes bootstrap-vue modals)."""
+import difflib
 import json
 import re
 from pathlib import Path
@@ -51,10 +52,6 @@ def ensure_login(page: Page) -> None:
         page.wait_for_load_state("networkidle")
 
 
-def _exact(text: str) -> re.Pattern:
-    return re.compile(rf"^\s*{re.escape(text)}\s*$")
-
-
 def ctrl(root: Locator, label: str) -> Locator:
     loc = root.locator(f'[data-sdm="{label}"]')
     for _ in range(FIELD_WAIT_MS // 250):
@@ -77,9 +74,10 @@ def selected(c: Locator) -> str:
 
 
 def set_select(root: Locator, label: str, value: str) -> bool:
-    """vue-select: returns True if changed. Click (not mousedown) selects."""
+    """vue-select: returns True if changed. Click (not mousedown) selects.
+    Options are matched script-blind: since 2026-12-14 ERP serves dictionaries in Cyrillic whatever lang_code."""
     c = ctrl(root, label)
-    if selected(c) == value:
+    if same_text(selected(c), value):
         return False
     c.scroll_into_view_if_needed()
     search = c.locator("input.vs__search")
@@ -89,18 +87,21 @@ def set_select(root: Locator, label: str, value: str) -> bool:
         _dismiss(root.page)
         c.scroll_into_view_if_needed()
         search.click()
-    search.fill(value)  # client-side filter
-    opt = c.locator("li.vs__dropdown-option").filter(has_text=_exact(value))
-    try:
-        opt.first.click(timeout=5000)
-    except PWTimeout:
-        search.fill("")  # unfiltered list: tells "not loaded / disabled" from "spelled differently"
-        root.page.wait_for_timeout(500)
-        shown = [t.strip() for t in c.locator("li.vs__dropdown-option").all_inner_texts()]
+    search.fill("")  # no typed filter: a Latin query hides Cyrillic options
+    opts = c.locator("li.vs__dropdown-option")
+    shown: list[str] = []
+    for _ in range(FIELD_WAIT_MS // 250):  # options may still be loading
+        shown = [t.strip() for t in opts.all_inner_texts()]
+        hit = pick(shown, value)
+        if hit is not None:
+            break
+        root.page.wait_for_timeout(250)
+    else:
         state = " o'chirilgan" if "vs--disabled" in (c.get_attribute("class") or "") else ""
         _dismiss(root.page)
         raise FillError(f"{label}: variant topilmadi '{value}' (ro'yxatda {len(shown)} ta{state}: {', '.join(shown[:6])})")
-    if selected(ctrl(root, label)) != value:
+    opts.nth(hit).click()
+    if not same_text(selected(ctrl(root, label)), shown[hit]):
         raise FillError(f"{label}: qiymat o'rnatilmadi")
     return True
 
@@ -130,34 +131,37 @@ def set_phone(root: Locator, label: str, value: str) -> bool:
 
 
 def set_remote(root: Locator, label: str, value: str) -> bool:
-    """vselect2 (Tashkilot nomi): real typing -> debounced server search -> click exact option."""
+    """vselect2 (Tashkilot nomi): real typing -> debounced server search -> click the matching option.
+    ERP renamed most institutions to Cyrillic (2026-12-14) and searches by substring: try Latin, then Cyrillic."""
     c = ctrl(root, label)
     shown = c.locator(".vselect2__single-value")
-    if shown.count() and shown.inner_text().strip() == value:
+    if shown.count() and same_text(shown.inner_text(), value):
         return False
     page = root.page
     c.scroll_into_view_if_needed()
     c.locator(".vselect2__control").click()
     inp = c.locator("input.vselect2__search")
-    inp.fill("")
-    query = value[:40]
-    try:
-        with page.expect_response(lambda r: "GetAllInstitutionOld" in r.url and "Search=" in r.url, timeout=8000):
-            inp.press_sequentially(query, delay=40)
-    except PWTimeout:
-        pass  # same query may be cached; options are checked below anyway
     opts = c.locator(".vselect2__option")
-    opts.first.wait_for(timeout=8000)
-    target = _visible_option(c, opts.filter(has_text=_exact(value)))
-    if target is None:
-        near = sorted({t.strip() for t in opts.all_inner_texts()})[:8]
-        _dismiss(page)
-        raise FillError(f"{label}: aniq nom topilmadi. Yaqinlari: {near}")
-    target.click()
-    page.wait_for_timeout(300)  # ponytail: specialty list loads after pick; next set_select waits on its own option
-    if shown.count() and shown.inner_text().strip() != value:
-        raise FillError(f"{label}: tanlanmadi")
-    return True
+    near: set[str] = set()
+    for query in (value[:40], to_cyrillic(" ".join(value.split()[:2]))):
+        inp.fill("")
+        try:
+            with page.expect_response(lambda r: "GetAllInstitutionOld" in r.url and "Search=" in r.url, timeout=8000):
+                inp.press_sequentially(query, delay=40)
+        except PWTimeout:
+            pass  # same query may be cached; options are checked below anyway
+        texts = _settled_texts(opts)
+        near |= {t.strip() for t in texts}
+        hit = pick(texts, value)
+        target = _visible_option(c, [] if hit is None else [opts.nth(hit)])
+        if target is not None:
+            target.click()
+            page.wait_for_timeout(300)  # ponytail: specialty list loads after pick; next set_select waits on its own option
+            if shown.count() and not same_text(shown.inner_text(), texts[hit]):
+                raise FillError(f"{label}: tanlanmadi")
+            return True
+    _dismiss(page)
+    raise FillError(f"{label}: aniq nom topilmadi. Yaqinlari: {sorted(near)[:8]}")
 
 
 API = "https://erp-api.maktab.uz/mvdiplom"
@@ -195,6 +199,53 @@ def fetch_specialties(page: Page, institution_id: int) -> list[str]:
     return sorted({r["specialityname"].strip() for r in api_get(page, f"Speciality/GetAll?institutionId={institution_id}")})
 
 
+_CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъьэюяқғўҳ",
+                ["a", "b", "v", "g", "d", "e", "yo", "j", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t",
+                 "u", "f", "x", "ts", "ch", "sh", "sh", "", "", "e", "yu", "ya", "q", "g", "o", "h"]))
+
+
+def text_key(text: str) -> str:
+    """Script-blind comparison key: Uzbek Cyrillic -> Latin, no apostrophes, 'ye'=='e', lowercase, single spaces."""
+    t = "".join(_CYR.get(ch, ch) for ch in text.lower())
+    t = re.sub("[ʻʼ‘’`ʹ']", "", t).replace("ye", "e").replace("x", "h")
+    return " ".join(re.sub(r'[-"«»“”,.]', " ", t).split())
+
+
+_LAT = [("o‘", "ў"), ("oʻ", "ў"), ("o'", "ў"), ("oʼ", "ў"), ("o`", "ў"), ("g‘", "ғ"), ("gʻ", "ғ"), ("g'", "ғ"),
+        ("gʼ", "ғ"), ("g`", "ғ"), ("sh", "ш"), ("ch", "ч"), ("yo", "ё"), ("yu", "ю"), ("ya", "я"), ("ye", "е")]
+_LAT1 = dict(zip("abdefghijklmnopqrstuvxyz", "абдефгҳижклмнопқрстувхйз"))
+
+
+def to_cyrillic(text: str) -> str:
+    """Uzbek Latin -> Cyrillic, good enough for ERP's substring search (not for display)."""
+    t = re.sub(r"\be", "э", text.lower())
+    for a, b in _LAT:
+        t = t.replace(a, b)
+    return "".join(_LAT1.get(ch, ch) for ch in re.sub("[ʻʼ‘’`']", "", t))
+
+
+def same_text(a: str, b: str) -> bool:
+    return text_key(a) == text_key(b)
+
+
+NEAR, RIVAL = 0.95, 0.90  # one-letter renames ERP made while converting to Cyrillic ("jihozlari" -> "жиҳозларини")
+
+
+def pick(options: list[str], value: str) -> int | None:
+    """Index of the option equal to value (script-blind); else the only near-identical one; else None."""
+    keys = [text_key(o) for o in options]
+    want = text_key(value)
+    if want in keys:
+        return keys.index(want)
+    best = {}  # ERP lists repeat names: rate distinct keys only
+    for i, k in enumerate(keys):
+        best.setdefault(k, (difflib.SequenceMatcher(None, k, want).ratio(), i))
+    ratio = sorted(best.values(), reverse=True)
+    if ratio and ratio[0][0] >= NEAR and (len(ratio) == 1 or ratio[1][0] < RIVAL):
+        return ratio[0][1]
+    return None
+
+
 def _fold(text: str) -> str:
     return re.sub("[ʻʼ‘’`ʹ]", "'", text).lower()
 
@@ -204,13 +255,27 @@ def matches_query(name: str, query: str) -> bool:
     return all(w in _fold(name) for w in _fold(query).split())
 
 
-def _visible_option(c: Locator, matches: Locator) -> Locator | None:
+def _settled_texts(opts: Locator) -> list[str]:
+    """Option texts once the list stops re-rendering (debounced search answers arrive one after another)."""
+    prev = None
+    for _ in range(FIELD_WAIT_MS // 500):
+        opts.page.wait_for_timeout(500)
+        cur = opts.all_inner_texts()
+        if cur == prev:
+            break
+        prev = cur
+    return prev or []
+
+
+def _visible_option(c: Locator, matches) -> Locator | None:
     """Virtual list keeps recycled copies parked off-screen (y≈-9999); take the one inside the list box."""
-    box = c.locator(".vselect2__list").bounding_box()
-    for i in range(matches.count()):
-        b = matches.nth(i).bounding_box()
+    if not matches:  # no results -> the list box is not rendered at all; don't wait for it
+        return None
+    box = c.locator(".vselect2__list").bounding_box(timeout=2000)
+    for m in matches:
+        b = m.bounding_box(timeout=2000)
         if box and b and box["y"] <= b["y"] < box["y"] + box["height"]:
-            return matches.nth(i)
+            return m
     return None
 
 
@@ -302,22 +367,19 @@ def save_modal(m: Locator) -> None:
 
 # ---------- forms ----------
 
-_CYRILLIC = {"Ota": "Ота", "Ona": "Она"}
-
-
 def open_parent(page: Page, relation: str) -> Locator:
-    pane = open_tab(page, "Qarindoshlari")
-    # ERP stores the relation as typed on import: some students have Cyrillic "Ота"/"Она"
-    names = [relation, _CYRILLIC[relation]]
-    rel = re.compile(rf"^\s*({'|'.join(map(re.escape, names))})\s*$")
-    row = pane.locator("tbody tr").filter(has=page.locator("td", has_text=rel))
-    try:
-        row.first.wait_for()
-    except PWTimeout as e:
-        rows = [" ".join(t.split())[:60] for t in pane.locator("tbody tr").all_inner_texts()]
-        raise FillError(f"{relation} qatori yo'q (Qarindoshlari; jadvalda: {' | '.join(rows) or 'bo`sh'})") from e
-    row.first.locator("svg.bi-pencil").click()
-    return modal(page, "RelativeFormModal")
+    """Relation cell is Cyrillic ("Ота") since 2026-12-14: rows are matched script-blind."""
+    rows = open_tab(page, "Qarindoshlari").locator("tbody tr")
+    texts: list[list[str]] = []
+    for _ in range(TIMEOUT // 250):  # table is filled by an API call after the tab opens
+        texts = [[c.strip() for c in r.locator("td").all_inner_texts()] for r in rows.all()]
+        hit = next((i for i, cells in enumerate(texts) if any(same_text(c, relation) for c in cells)), None)
+        if hit is not None:
+            rows.nth(hit).locator("svg.bi-pencil").click()
+            return modal(page, "RelativeFormModal")
+        page.wait_for_timeout(250)
+    shown = " | ".join(" ".join(" ".join(cells).split())[:60] for cells in texts) or "bo`sh"
+    raise FillError(f"{relation} qatori yo'q (Qarindoshlari; jadvalda: {shown})")
 
 
 def diploma_root(m: Locator) -> Locator:
