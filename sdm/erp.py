@@ -31,7 +31,10 @@ class FillError(Exception):
 
 def open_browser(pw) -> tuple[BrowserContext, Page]:
     PROFILE.mkdir(parents=True, exist_ok=True)
-    ctx = pw.chromium.launch_persistent_context(str(PROFILE), headless=False, viewport={"width": 1400, "height": 900})
+    ctx = pw.chromium.launch_persistent_context(str(PROFILE), headless=False, viewport={"width": 1400, "height": 900},
+        # a minimized/covered window must not slow ERP's lists and tables down (Chrome throttles background pages)
+        args=["--disable-background-timer-throttling", "--disable-renderer-backgrounding",
+              "--disable-backgrounding-occluded-windows"])
     ctx.set_default_timeout(TIMEOUT)
     page = ctx.pages[0] if ctx.pages else ctx.new_page()
     return ctx, page
@@ -91,9 +94,10 @@ def set_select(root: Locator, label: str, value: str) -> bool:
     try:
         opt.first.click(timeout=5000)
     except PWTimeout:
+        shown = c.locator("li.vs__dropdown-option").all_inner_texts()  # what ERP offered for the typed text
         search.fill("")
         _dismiss(root.page)
-        raise FillError(f"{label}: variant topilmadi '{value}'")
+        raise FillError(f"{label}: variant topilmadi '{value}' (ro'yxatda: {', '.join(t.strip() for t in shown[:5]) or 'bo`sh'})")
     if selected(ctrl(root, label)) != value:
         raise FillError(f"{label}: qiymat o'rnatilmadi")
     return True
@@ -302,7 +306,8 @@ def open_parent(page: Page, relation: str) -> Locator:
     try:
         row.first.wait_for()
     except PWTimeout as e:
-        raise FillError(f"{relation} qatori yo'q (Qarindoshlari)") from e
+        rows = [" ".join(t.split())[:60] for t in pane.locator("tbody tr").all_inner_texts()]
+        raise FillError(f"{relation} qatori yo'q (Qarindoshlari; jadvalda: {' | '.join(rows) or 'bo`sh'})") from e
     row.first.locator("svg.bi-pencil").click()
     return modal(page, "RelativeFormModal")
 
