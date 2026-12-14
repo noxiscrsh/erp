@@ -300,9 +300,15 @@ def save_modal(m: Locator) -> None:
 
 # ---------- forms ----------
 
+_CYRILLIC = {"Ota": "Ота", "Ona": "Она"}
+
+
 def open_parent(page: Page, relation: str) -> Locator:
     pane = open_tab(page, "Qarindoshlari")
-    row = pane.locator("tbody tr").filter(has=page.locator("td", has_text=_exact(relation)))
+    # ERP stores the relation as typed on import: some students have Cyrillic "Ота"/"Она"
+    names = [relation, _CYRILLIC[relation]]
+    rel = re.compile(rf"^\s*({'|'.join(map(re.escape, names))})\s*$")
+    row = pane.locator("tbody tr").filter(has=page.locator("td", has_text=rel))
     try:
         row.first.wait_for()
     except PWTimeout as e:
