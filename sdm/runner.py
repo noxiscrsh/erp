@@ -137,7 +137,33 @@ def _fill_parent(base, edu):
     def fill(m):
         changed = erp.fill_fields(m, base)
         if any(v for *_, v in edu):
-            changed += erp.fill_fields(erp.diploma_root(m), edu)
+            root = erp.diploma_root(m)
+            changed += erp.fill_fields(root, edu)
+            if missing := erp.empty_fields(root):
+                raise erp.DiplomaIncomplete(", ".join(missing))
+        return changed
+    return fill
+
+
+def _parent_step(page, con, hooks, erp_id, step, base, edu, dry) -> None:
+    """ERP (since 2026-12-14) wants e.g. school region/name/certificate type for '11 yillik ta'lim'. The questionnaire
+    lacks them -> the diploma would block the whole save: reopen and save the parent without touching the diploma."""
+    opener = lambda: erp.open_parent(page, STEP_TITLES[step])  # noqa: E731
+    try:
+        _modal_step(page, con, hooks, erp_id, step, opener, _fill_parent(base, edu), dry)
+    except (erp.DiplomaIncomplete, erp.SilentReject) as e:
+        if not any(v for *_, v in edu):
+            raise
+        why = f"anketada yo'q: {e}" if isinstance(e, erp.DiplomaIncomplete) else str(e)
+        hooks.event(f"ID {erp_id} · {STEP_TITLES[step]}: diplom o'tkazib yuborildi, {why}")
+        _modal_step(page, con, hooks, erp_id, step, opener, _fill_parent(base, []), dry)
+
+
+def _fill_address(plan):
+    def fill(m):
+        changed = erp.fill_fields(m, plan)
+        if missing := erp.empty_fields(m):  # ERP would just ignore the Saqlash click
+            raise erp.FillError(f"anketada yo'q: {', '.join(missing)}")
         return changed
     return fill
 
@@ -161,9 +187,9 @@ def process(page, con, rec: dict, dry: bool, force: bool, hooks: Hooks) -> None:
         plan = todo[step]
         try:
             if step in ("ota", "ona"):
-                _modal_step(page, con, hooks, erp_id, step, lambda n=STEP_TITLES[step]: erp.open_parent(page, n), _fill_parent(*plan), dry)
+                _parent_step(page, con, hooks, erp_id, step, *plan, dry)
             elif step == "uy":
-                _modal_step(page, con, hooks, erp_id, step, lambda: erp.open_address(page), lambda m: erp.fill_fields(m, plan), dry)
+                _modal_step(page, con, hooks, erp_id, step, lambda: erp.open_address(page), _fill_address(plan), dry)
             else:
                 _extra_step(page, con, hooks, erp_id, plan, dry)
         except Stop:

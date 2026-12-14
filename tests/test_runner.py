@@ -9,6 +9,7 @@ def _fake(monkeypatch, changed):
     monkeypatch.setattr(erp, "open_student", lambda page, i: None)
     monkeypatch.setattr(erp, "open_address", lambda page: "modal")
     monkeypatch.setattr(erp, "fill_fields", lambda m, plan: list(changed))
+    monkeypatch.setattr(erp, "empty_fields", lambda m: [])
     monkeypatch.setattr(erp, "save_modal", lambda m: calls.append("save"))
     monkeypatch.setattr(erp, "close_modal_without_saving", lambda m: calls.append("close"))
     return calls
@@ -66,3 +67,45 @@ def test_plan_skips_edu_fields_erp_does_not_show():
     assert [(label, v) for label, _k, v in edu if v] == [("Ta'lim turi", "11 yillik ta'lim")]
     rec["ota_talim_turi"] = "Oliy ta'lim"
     assert {label for label, _k, v in runner.plans(rec)["ota"][1] if v} >= {"Ta'lim shakli", "Diplom turi"}
+
+
+def test_address_with_empty_fields_is_never_saved(tmp_path, monkeypatch):
+    calls, asked = _fake(monkeypatch, ["Viloyat"]), []
+    monkeypatch.setattr(erp, "empty_fields", lambda m: ["Mahalla fuqarolar yig‘ini"])
+    con, ok = _run(tmp_path, False, "save", asked)
+    st = runner.statuses(con)["1"]["uy"]
+    assert not asked and "save" not in calls and st[0] == "error" and "Mahalla" in st[1]
+
+
+def test_incomplete_diploma_is_dropped_and_parent_saved(tmp_path, monkeypatch):
+    calls, asked = _fake(monkeypatch, ["Millatlar"]), []
+    rec = {"erp_id": "1", "ota_millat": "Oʼzbek", "ota_talim_turi": "11 yillik ta'lim"}
+    opened, plans_filled = [], []
+    monkeypatch.setattr(erp, "open_parent", lambda page, rel: opened.append(rel) or "modal")
+    monkeypatch.setattr(erp, "diploma_root", lambda m: "diploma")
+    monkeypatch.setattr(erp, "fill_fields", lambda m, plan: plans_filled.append(m) or ["x"])
+    monkeypatch.setattr(erp, "empty_fields", lambda root: ["Tashkilot"] if root == "diploma" else [])
+    con = runner.db(tmp_path / "p.sqlite")
+    hooks = runner.Hooks(confirm=lambda *a: asked.append(a) or "save")
+    runner.fill_queue(None, con, [rec], False, False, hooks)
+    assert opened == ["Ota", "Ota"]  # reopened once, without the diploma
+    assert plans_filled == ["modal", "diploma", "modal"]
+    assert calls == ["close", "save"] and runner.statuses(con)["1"]["ota"][0] == "saved"
+
+
+def test_silent_reject_retries_parent_without_diploma(tmp_path, monkeypatch):
+    calls, asked = _fake(monkeypatch, ["x"]), []
+    rec = {"erp_id": "1", "ota_millat": "Oʼzbek", "ota_talim_turi": "Professional Ta'lim"}
+    opened, saves = [], []
+    monkeypatch.setattr(erp, "open_parent", lambda page, rel: opened.append(rel) or f"modal{len(opened)}")
+    monkeypatch.setattr(erp, "diploma_root", lambda m: "diploma")
+
+    def save(m):
+        saves.append(m)
+        if m == "modal1":
+            raise erp.SilentReject("xabarsiz")
+    monkeypatch.setattr(erp, "save_modal", save)
+    con = runner.db(tmp_path / "p.sqlite")
+    runner.fill_queue(None, con, [rec], False, False, runner.Hooks(confirm=lambda *a: asked.append(a) or "save"))
+    assert opened == ["Ota", "Ota"] and saves == ["modal1", "modal2"]
+    assert runner.statuses(con)["1"]["ota"][0] == "saved"

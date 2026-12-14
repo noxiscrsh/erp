@@ -30,6 +30,33 @@ class FillError(Exception):
     pass
 
 
+class DiplomaIncomplete(FillError):
+    """ERP silently refuses to save a parent whose diploma block has empty fields."""
+
+
+class SilentReject(FillError):
+    """Saqlash clicked, ERP sent nothing and showed nothing (its own form check failed)."""
+
+
+SEND_WAIT_MS = 5_000
+
+
+_EMPTY_JS = """(root) => [...root.querySelectorAll('label')].filter(l => l.offsetParent).flatMap(l => {
+  let p = l.parentElement, c = null;
+  for (let i = 0; i < 3 && p && !c; i++, p = p.parentElement)
+    c = p.querySelector('.v-select, .vselect2, textarea, input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not(.vs__search):not(.vselect2__search)');
+  if (!c) return [];
+  const v = c.querySelector?.('.vs__selected, .vselect2__single-value')?.innerText
+    || c.querySelector?.('input.vselect2__search')?.value || c.value || '';  // vselect2 shows its pick in the input
+  return v.trim() ? [] : [l.innerText.replace(/\\s+/g, ' ').replace(/\\s*\\*$/, '').trim()];
+})"""
+
+
+def empty_fields(root: Locator) -> list[str]:
+    """Visible fields left empty (checkboxes ignored). ERP shows no message for them: the Saqlash click just does nothing."""
+    return root.evaluate(_EMPTY_JS)
+
+
 def open_browser(pw) -> tuple[BrowserContext, Page]:
     PROFILE.mkdir(parents=True, exist_ok=True)
     ctx = pw.chromium.launch_persistent_context(str(PROFILE), headless=False, viewport={"width": 1400, "height": 900},
@@ -130,12 +157,17 @@ def set_phone(root: Locator, label: str, value: str) -> bool:
     return True
 
 
+def remote_value(c: Locator) -> str:
+    """vselect2 pick: older ERP had .vselect2__single-value, current one puts it into the search input."""
+    single = c.locator(".vselect2__single-value")
+    return (single.first.inner_text() if single.count() else c.locator("input.vselect2__search").input_value()).strip()
+
+
 def set_remote(root: Locator, label: str, value: str) -> bool:
     """vselect2 (Tashkilot nomi): real typing -> debounced server search -> click the matching option.
     ERP renamed most institutions to Cyrillic (2026-12-14) and searches by substring: try Latin, then Cyrillic."""
     c = ctrl(root, label)
-    shown = c.locator(".vselect2__single-value")
-    if shown.count() and same_text(shown.inner_text(), value):
+    if same_text(remote_value(c), value):
         return False
     page = root.page
     c.scroll_into_view_if_needed()
@@ -143,7 +175,10 @@ def set_remote(root: Locator, label: str, value: str) -> bool:
     inp = c.locator("input.vselect2__search")
     opts = c.locator(".vselect2__option")
     near: set[str] = set()
-    for query in (value[:40], to_cyrillic(" ".join(value.split()[:2]))):
+    words = value.split()
+    # ERP also fixed typos while renaming ("insudtrial" -> "индустриал"): last try is the first word only, then pick()
+    queries = dict.fromkeys([value[:40], to_cyrillic(" ".join(words[:2])), to_cyrillic(words[0])])
+    for query in queries:
         inp.fill("")
         try:
             with page.expect_response(lambda r: "GetAllInstitutionOld" in r.url and "Search=" in r.url, timeout=8000):
@@ -156,9 +191,12 @@ def set_remote(root: Locator, label: str, value: str) -> bool:
         target = _visible_option(c, [] if hit is None else [opts.nth(hit)])
         if target is not None:
             target.click()
-            page.wait_for_timeout(300)  # ponytail: specialty list loads after pick; next set_select waits on its own option
-            if shown.count() and not same_text(shown.inner_text(), texts[hit]):
-                raise FillError(f"{label}: tanlanmadi")
+            # ERP keeps several old names per institution and then shows its main one: any pick counts
+            for _ in range(FIELD_WAIT_MS // 250):
+                if remote_value(c):
+                    return True
+                page.wait_for_timeout(250)
+            raise FillError(f"{label}: tanlanmadi ('{texts[hit].strip()}')")
             return True
     _dismiss(page)
     raise FillError(f"{label}: aniq nom topilmadi. Yaqinlari: {sorted(near)[:8]}")
@@ -352,7 +390,12 @@ def close_modal_without_saving(m: Locator) -> None:
 
 
 def save_modal(m: Locator) -> None:
-    m.get_by_role("button", name="Saqlash").click()
+    try:
+        with m.page.expect_request(lambda r: r.method != "GET" and "erp-api" in r.url, timeout=SEND_WAIT_MS):
+            m.get_by_role("button", name="Saqlash").click()
+    except PWTimeout:
+        close_modal_without_saving(m)
+        raise SilentReject("ERP Saqlash'ni qabul qilmadi (xabarsiz)") from None
     try:
         m.wait_for(state="hidden", timeout=20_000)
     except PWTimeout:
@@ -362,7 +405,7 @@ def save_modal(m: Locator) -> None:
             close_modal_without_saving(m)
         except PWError:
             pass
-        raise FillError(f"saqlanmadi: {' | '.join(dict.fromkeys(t.strip() for t in msg if t.strip()))[:300] or 'sabab noma`lum'}")
+        raise FillError(f"saqlanmadi: {' | '.join(dict.fromkeys(t.strip() for t in msg if t.strip() not in ('', '*')))[:300] or 'sabab noma`lum'}")
 
 
 # ---------- forms ----------
