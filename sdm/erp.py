@@ -94,10 +94,12 @@ def set_select(root: Locator, label: str, value: str) -> bool:
     try:
         opt.first.click(timeout=5000)
     except PWTimeout:
-        shown = c.locator("li.vs__dropdown-option").all_inner_texts()  # what ERP offered for the typed text
-        search.fill("")
+        search.fill("")  # unfiltered list: tells "not loaded / disabled" from "spelled differently"
+        root.page.wait_for_timeout(500)
+        shown = [t.strip() for t in c.locator("li.vs__dropdown-option").all_inner_texts()]
+        state = " o'chirilgan" if "vs--disabled" in (c.get_attribute("class") or "") else ""
         _dismiss(root.page)
-        raise FillError(f"{label}: variant topilmadi '{value}' (ro'yxatda: {', '.join(t.strip() for t in shown[:5]) or 'bo`sh'})")
+        raise FillError(f"{label}: variant topilmadi '{value}' (ro'yxatda {len(shown)} ta{state}: {', '.join(shown[:6])})")
     if selected(ctrl(root, label)) != value:
         raise FillError(f"{label}: qiymat o'rnatilmadi")
     return True
